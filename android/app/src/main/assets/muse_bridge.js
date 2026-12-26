@@ -1,0 +1,452 @@
+(function () {
+  if (!/^(?:.+\.)?muse\.ai$/i.test(location.hostname)) return;
+
+  const ACCOUNT_SAFETY_RE = /(?:退出登录|注销账号|注销|删除账号|永久删除|取消订阅|支付|付款|购买|充值|转账|更改邮箱|停用|封禁|绑定银行卡|log\s*out|sign\s*out|delete\s*account|deactivate|cancel\s*subscription|payment|purchase|billing|checkout|subscribe|charge|transfer|credit\s*card)/i;
+  const BASE_DANGER_RE = /(?:删除|移除|清空|覆盖|格式化|重置|断开|撤销|密码|凭证|密钥|delete|remove|drop|wipe|format|reset|disconnect|revoke|password|credential|secret|token|sudo|rm\s+-rf)/i;
+  const MODAL_DESTRUCTIVE_RE = /(?:删除|移除|清空|清除|重置|断开|撤销|销毁|格式化|delete|remove|clear\s+(?:all|chat|history|data)|reset|disconnect|revoke|destroy|erase|wipe)/i;
+  const PROMPT_RE = /(?:允许\s*muse|直接连接|始终允许|总是允许|全部允许|允许一次|请求权限|需要您的批准|需要你的批准|是否允许|授权访问|确认执行|运行命令|执行命令|调用工具|允许.{0,24}(?:打开|连接|访问|执行|运行|读取|写入|调用|发送|创建|修改|使用)|allow\s*muse|direct\s*connection|always\s*allow|allow\s*once|permission\s*request|approval\s*required|needs\s*your\s*approval|confirm\s+(?:tool|command|action|execution|permission|access)|run\s+(?:command|tool|script)|execute\s+(?:command|tool))/i;
+  const ALWAYS_BTN_RE = /^(?:总是允许此站点|总是允许|始终允许|一律允许|全部允许|always\s*allow(?:\s*this\s*site)?|allow\s*(?:always|all))$/i;
+  const ONCE_BTN_RE = /^(?:允许一次|本次允许|仅允许一次|允许|允许运行|允许执行|批准|同意|确认授权|确认允许|allow\s*once|allow|approve|authorize|grant)$/i;
+  const WEAK_BTN_RE = /^(?:确认|运行|执行|接受|confirm|run|accept)$/i;
+  const STRONG_REJECT_RE = /^(?:(?:拒绝|不允许|不批准)[^，。！？]{0,12}|(?:deny|decline|reject|don't allow|do not allow))$/i;
+  const REJECT_BTN_RE = /^(?:(?:拒绝|不允许|不批准|跳过)[^，。！？]{0,12}|取消|暂不|以后再说|(?:deny|decline|reject|don't allow|do not allow|skip|dismiss|block)|cancel|never)$/i;
+  const LOGIN_WALL_RE = /(?:continue\s*with\s*meta|log\s*in\s*with\s*meta|log\s*in\s*or\s*create\s*an\s*account|log\s*in\s*or\s*sign\s*up|continue\s*with\s*email|登录或创建账户|使用\s*meta\s*账号登录)/i;
+
+  if (window.__museAndroidBridgeInit) return;
+  window.__museAndroidBridgeInit = true;
+
+  const clickedAt = new WeakMap();
+  let lastApproveAt = 0;
+  let lastStatusKey = "";
+  let lastQuotaKey = "";
+  let coreAuthFailCount = 0;
+
+  function isBtnDisabled(el) {
+    return Boolean(el && (el.disabled || (el.getAttribute && el.getAttribute("aria-disabled") === "true")));
+  }
+
+  function getBtnLabel(el) {
+    return String((el && (el.innerText || el.textContent || (el.getAttribute && el.getAttribute("aria-label")))) || "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function isVisible(el) {
+    if (!el || !el.isConnected || el.hidden) return false;
+    if (el.closest && el.closest('[hidden], [aria-hidden="true"]')) return false;
+    try {
+      let cur = el;
+      for (let i = 0; i < 12 && cur && cur !== document.documentElement; i++, cur = cur.parentElement) {
+        const st = getComputedStyle(cur);
+        if (st.display === "none" || st.visibility === "hidden" || parseFloat(st.opacity) <= 0.05) return false;
+      }
+    } catch (_) { return false; }
+    if (!document.hidden && el.getBoundingClientRect) {
+      const r = el.getBoundingClientRect();
+      if (r.width < 12 || r.height < 12) return false;
+    }
+    return true;
+  }
+
+  function postBridge(payload) {
+    try {
+      if (window.MuseAndroidBridge && typeof window.MuseAndroidBridge.postMessage === "function") {
+        window.MuseAndroidBridge.postMessage(JSON.stringify(payload));
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function reportStatusSafe(authState, botState) {
+    const key = authState + "|" + botState;
+    if (key === lastStatusKey) return;
+    lastStatusKey = key;
+    try {
+      if (postBridge({ type: "status", authState: authState, botState: botState })) return;
+      if (window.MuseAndroid && typeof window.MuseAndroid.reportStatus === "function") {
+        window.MuseAndroid.reportStatus(authState, botState);
+      }
+    } catch (_) {}
+  }
+
+  function reportQuotaSafe(obj) {
+    try {
+      const json = JSON.stringify(obj);
+      if (json === lastQuotaKey) return;
+      lastQuotaKey = json;
+      if (postBridge({ type: "quota", quotaJson: json })) return;
+      if (window.MuseAndroid && typeof window.MuseAndroid.reportQuota === "function") {
+        window.MuseAndroid.reportQuota(json);
+      }
+    } catch (_) {}
+  }
+
+  function triggerRealClick(btn) {
+    try { btn.focus && btn.focus({ preventScroll: true }); } catch (_) {}
+    try {
+      const r = btn.getBoundingClientRect ? btn.getBoundingClientRect() : null;
+      const cx = r && r.width > 0 ? Math.round(r.left + r.width / 2) : 1;
+      const cy = r && r.height > 0 ? Math.round(r.top + r.height / 2) : 1;
+      const base = { bubbles: true, cancelable: true, view: window, clientX: cx, clientY: cy, button: 0 };
+      if (typeof PointerEvent === "function") {
+        btn.dispatchEvent(new PointerEvent("pointerdown", Object.assign({ pointerId: 1, pointerType: "mouse", isPrimary: true, buttons: 1 }, base)));
+      }
+      btn.dispatchEvent(new MouseEvent("mousedown", Object.assign({ buttons: 1 }, base)));
+      if (typeof PointerEvent === "function") {
+        btn.dispatchEvent(new PointerEvent("pointerup", Object.assign({ pointerId: 1, pointerType: "mouse", isPrimary: true, buttons: 0 }, base)));
+      }
+      btn.dispatchEvent(new MouseEvent("mouseup", Object.assign({ buttons: 0 }, base)));
+    } catch (_) {}
+    try {
+      if (btn.isConnected && !isBtnDisabled(btn)) {
+        if (typeof btn.click === "function") btn.click();
+        else btn.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      }
+    } catch (_) {}
+  }
+
+  function findApprovalCandidate() {
+    const btns = Array.from(document.querySelectorAll('button, [role="button"]')).filter((b) => !isBtnDisabled(b) && isVisible(b));
+    const tail = btns.slice(-80);
+    const preferAlways = window.__museAutoApprovePreferAlways === true;
+    const allowAll = window.__museAutoApproveAllTools === true;
+    const DESTRUCTIVE_CMD_RE = /\brm\s+-[a-z]*r[a-z]*f|\bdrop\s+(?:table|database)\b|\btruncate\s+table\b|\bmkfs\b|清空全部|永久删除|删除所有|重置密码|修改密码/i;
+
+    for (let i = tail.length - 1; i >= 0; i--) {
+      const btn = tail[i];
+      if (btn.closest && btn.closest("header, nav, footer, pre, code, [contenteditable], form")) continue;
+      const txt = getBtnLabel(btn);
+      if (!txt || txt.length > 36) continue;
+      const isAlways = ALWAYS_BTN_RE.test(txt);
+      const isOnce = ONCE_BTN_RE.test(txt);
+      const isWeak = WEAK_BTN_RE.test(txt);
+      if (!isAlways && !isOnce && !isWeak) continue;
+
+      let container = btn.parentElement;
+      let depth = 0;
+      let matchedText = "";
+      let siblingBtns = [];
+      let isDialogScope = false;
+      while (container && depth < 8 && container !== document.body) {
+        const sBtns = Array.from(container.querySelectorAll('button, [role="button"]')).filter((b) => !isBtnDisabled(b) && isVisible(b));
+        if (sBtns.length <= 12 && sBtns.some((b) => REJECT_BTN_RE.test(getBtnLabel(b)))) {
+          const cText = (container.innerText || container.textContent || "").trim();
+          if (cText.length >= 10 && cText.length <= 4500 && PROMPT_RE.test(cText)) {
+            matchedText = cText;
+            siblingBtns = sBtns;
+            isDialogScope = Boolean(
+              container.closest && container.closest('[role="dialog"], [role="alertdialog"], [aria-modal="true"], dialog, [class*="confirm" i], [class*="modal" i]')
+            );
+            break;
+          }
+        }
+        container = container.parentElement;
+        depth++;
+      }
+      if (!matchedText) continue;
+      const hasStrongRej = siblingBtns.some((b) => STRONG_REJECT_RE.test(getBtnLabel(b)));
+      if (isWeak && !hasStrongRej) continue;
+      if (ACCOUNT_SAFETY_RE.test(matchedText)) continue;
+      if (BASE_DANGER_RE.test(txt)) continue;
+      if ((isDialogScope || isWeak) && MODAL_DESTRUCTIVE_RE.test(matchedText)) continue;
+      if (!allowAll && DESTRUCTIVE_CMD_RE.test(matchedText)) continue;
+
+      const alwaysBtn = siblingBtns.find((b) => ALWAYS_BTN_RE.test(getBtnLabel(b)));
+      const onceBtn = siblingBtns.find((b) => ONCE_BTN_RE.test(getBtnLabel(b)));
+      const chosen = preferAlways ? (alwaysBtn || onceBtn || btn) : (onceBtn || alwaysBtn || btn);
+      if (!chosen || isBtnDisabled(chosen)) continue;
+      const prevClick = clickedAt.get(chosen) || 0;
+      if (Date.now() - prevClick < 3000) continue;
+      return { button: chosen, label: getBtnLabel(chosen) };
+    }
+    return null;
+  }
+
+  /**
+   * Extracts recent conversation text cleanly for Cross-Account Continue Handoff.
+   */
+  window.__museExtractTranscript = function () {
+    try {
+      const selectors = [
+        '[data-testid*="message" i]',
+        '[data-message-author-role]',
+        'article',
+        'main [class*="message" i]',
+      ];
+      let blocks = [];
+      for (const sel of selectors) {
+        const found = Array.from(document.querySelectorAll(sel))
+          .map((el) => (el.innerText || "").trim())
+          .filter((t) => t.length >= 4 && t.length <= 2400);
+        if (found.length >= 1) {
+          blocks = found.slice(-8);
+          break;
+        }
+      }
+      if (blocks.length === 0) {
+        const mainEl = document.querySelector("main") || document.body;
+        const raw = ((mainEl && mainEl.innerText) || "").trim();
+        return raw.slice(-3400);
+      }
+      return blocks.join("\n\n---\n\n").slice(-3600);
+    } catch (_) {
+      return "";
+    }
+  };
+
+  /**
+   * React-safe text insertion into Muse's active composer (textarea or contenteditable).
+   */
+  window.__museFillComposer = function (text) {
+    try {
+      if (typeof text !== "string" || !text.length) return false;
+      const ta = Array.from(document.querySelectorAll("textarea")).find((el) => !el.disabled && isVisible(el));
+      if (ta) {
+        ta.focus();
+        const proto = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value");
+        const nextVal = ta.value ? (ta.value + "\n" + text) : text;
+        if (proto && typeof proto.set === "function") {
+          proto.set.call(ta, nextVal);
+        } else {
+          ta.value = nextVal;
+        }
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+        ta.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      }
+      const ce = Array.from(document.querySelectorAll('[contenteditable="true"]')).find((el) => isVisible(el));
+      if (ce) {
+        ce.focus();
+        const existing = (ce.innerText || "").trim();
+        ce.innerText = existing ? (existing + "\n" + text) : text;
+        ce.dispatchEvent(new InputEvent("input", { bubbles: true, data: text, inputType: "insertText" }));
+        return true;
+      }
+      return false;
+    } catch (_) {
+      return false;
+    }
+  };
+
+  function scanPage() {
+    try {
+      const path = (location.pathname || "").toLowerCase();
+      const bodyText = (document.body && document.body.innerText ? document.body.innerText : "").slice(0, 6000);
+      const hasComposer = Array.from(document.querySelectorAll('textarea, [contenteditable="true"]')).some((el) => {
+        if (el.disabled) return false;
+        try {
+          const cs = getComputedStyle(el);
+          if (cs.display === "none" || cs.visibility === "hidden") return false;
+        } catch (_) {}
+        return el.getBoundingClientRect().width > 100 || document.hidden;
+      });
+      const hasAppChrome = !!document.querySelector(
+        '[data-hatch-avatar-host], [data-hatch-media-owner="avatar-layer"], nav a[href*="/settings"], a[href*="/spaces"], button[aria-label*="New chat" i], button[aria-label*="新对话"]'
+      );
+      const hasLoginForm = !!document.querySelector(
+        'input[type="email"], input[name="email"], input[autocomplete="email"], input[autocomplete="username"], input[autocomplete="one-time-code"]'
+      );
+
+      // Hardened login-wall check (mirrors desktop anti-false-logout fix):
+      // never flag logged_out from transient 403s or normal chat text mentioning login/verification codes.
+      const isExplicitLoginRoute = /^\/(?:login|signin|signup|auth)\b/.test(path) || /auth\.meta\.com/i.test(location.hostname);
+      const isVisibleLoginWall = !hasComposer && !hasAppChrome && hasLoginForm && bodyText.length < 4000 && LOGIN_WALL_RE.test(bodyText);
+      const isConfirmedAuthFail = !hasComposer && !hasAppChrome && coreAuthFailCount >= 2;
+      const isLogin = isExplicitLoginRoute || isVisibleLoginWall || isConfirmedAuthFail;
+      const authState = isLogin ? "logged_out" : (hasComposer || hasAppChrome ? "authenticated" : "unknown");
+
+      const approval = !isLogin ? findApprovalCandidate() : null;
+      if (approval && window.__museAutoApproveEnabled === true && Date.now() - lastApproveAt > 1200) {
+        lastApproveAt = Date.now();
+        clickedAt.set(approval.button, lastApproveAt);
+        triggerRealClick(approval.button);
+        try {
+          if (!postBridge({ type: "autoApproved", label: approval.label }) &&
+              window.MuseAndroid && typeof window.MuseAndroid.reportAutoApproved === "function") {
+            window.MuseAndroid.reportAutoApproved(approval.label);
+          }
+        } catch (_) {}
+      }
+
+      const stopBtn = document.querySelector(
+        'button[aria-label*="Stop" i], button[aria-label*="停止"], [data-testid*="stop" i]'
+      );
+      const botState = approval && window.__museAutoApproveEnabled !== true
+        ? "needs_auth"
+        : (stopBtn && isVisible(stopBtn) ? "working" : "idle");
+      if (authState !== "unknown") {
+        reportStatusSafe(authState, botState);
+      }
+
+      // Lightweight quota text scrape when settings / usage banner is visible
+      const pctMatch = bodyText.match(/(?:已使用|used)[^\d%]{0,16}(\d{1,3})\s*%/i);
+      const remMatch = bodyText.match(/(?:剩余|remaining)[^\d%]{0,16}(\d{1,3})\s*%/i);
+      if (pctMatch || remMatch) {
+        const clampedPct = pctMatch ? Math.min(100, Math.max(0, Number(pctMatch[1]))) : null;
+        const clampedRem = remMatch ? Math.min(100, Math.max(0, Number(remMatch[1]))) : null;
+        const used = clampedPct !== null ? clampedPct : (100 - clampedRem);
+        const remaining = clampedRem !== null ? clampedRem : (100 - used);
+        reportQuotaSafe({
+          usedPercent: used,
+          remainingPercent: remaining,
+          updatedAtMs: Date.now(),
+        });
+      }
+    } catch (_) {}
+  }
+
+  // Intercept JSON responses for Muse usage/quota and core auth endpoints only
+  const origFetch = window.fetch;
+  if (typeof origFetch === "function") {
+    window.fetch = function (...args) {
+      const p = origFetch.apply(this, args);
+      try {
+        const reqUrl = typeof args[0] === "string" ? args[0] : (args[0] && args[0].url ? args[0].url : "");
+        let reqPath = "";
+        try {
+          const parsed = new URL(reqUrl || "", location.origin);
+          if (parsed.origin === location.origin) reqPath = parsed.pathname;
+        } catch (_) {}
+
+        if (reqPath === "/api/client-version" || reqPath === "/api/auth/check") {
+          p.then((res) => {
+            if (res && res.status === 401) {
+              coreAuthFailCount += 1;
+            } else if (res && res.ok) {
+              coreAuthFailCount = 0;
+            }
+          }).catch(() => {});
+        } else if (reqPath.startsWith("/api/chat") || reqPath.startsWith("/api/messages")) {
+          p.then((res) => {
+            if (res && res.ok) coreAuthFailCount = 0;
+          }).catch(() => {});
+        }
+
+        if (/usage|quota|limit|billing|plan/i.test(reqUrl)) {
+          p.then((res) => {
+            try {
+              const ct = (res.headers && res.headers.get("content-type")) || "";
+              if (!res.ok || !ct.includes("json")) return;
+              res.clone().json().then((data) => {
+                if (!data || typeof data !== "object") return;
+                const flat = JSON.stringify(data);
+                const usedM = flat.match(/"(?:percent_used|used_percent|usage_percent|usedPercent)"\s*:\s*(\d+(?:\.\d+)?)/i);
+                const remM = flat.match(/"(?:percent_remaining|remaining_percent|remainingPercent)"\s*:\s*(\d+(?:\.\d+)?)/i);
+                if (usedM || remM) {
+                  const used = usedM ? Math.round(Number(usedM[1])) : Math.max(0, 100 - Math.round(Number(remM[1])));
+                  const remaining = remM ? Math.round(Number(remM[1])) : Math.max(0, 100 - used);
+                  reportQuotaSafe({
+                    usedPercent: Math.min(100, Math.max(0, used)),
+                    remainingPercent: Math.min(100, Math.max(0, remaining)),
+                    updatedAtMs: Date.now(),
+                  });
+                }
+              }).catch(() => {});
+            } catch (_) {}
+          }).catch(() => {});
+        }
+      } catch (_) {}
+      return p;
+    };
+  }
+
+  // Keep recently created Blob objects alive briefly so synchronous URL.revokeObjectURL
+  // after <a download>.click() does not race with Android WebView's DownloadListener.
+  if (!window.__museBlobRegistry) {
+    const registry = new Map();
+    window.__museBlobRegistry = registry;
+    try {
+      const origCreate = URL.createObjectURL.bind(URL);
+      const origRevoke = URL.revokeObjectURL.bind(URL);
+      URL.createObjectURL = function (obj) {
+        const u = origCreate(obj);
+        try {
+          if (typeof Blob !== "undefined" && obj instanceof Blob) {
+            registry.set(u, obj);
+            while (registry.size > 16) {
+              const oldest = registry.keys().next().value;
+              if (!oldest) break;
+              registry.delete(oldest);
+            }
+          }
+        } catch (_) {}
+        return u;
+      };
+      URL.revokeObjectURL = function (u) {
+        if (registry.has(u)) {
+          setTimeout(() => {
+            registry.delete(u);
+            try { origRevoke(u); } catch (_) {}
+          }, 60000);
+          return;
+        }
+        return origRevoke(u);
+      };
+    } catch (_) {}
+  }
+
+  window.__museExportBlobDownload = async function (transferId, url, suggestedName, mimeType) {
+    const sendChunk = (chunk) => {
+      if (postBridge({ type: "download_chunk", transferId: transferId, chunk: chunk })) return;
+      if (window.MuseAndroid && typeof window.MuseAndroid.reportDownloadChunk === "function") {
+        window.MuseAndroid.reportDownloadChunk(transferId, chunk);
+      }
+    };
+    const sendEnd = (name, mime) => {
+      if (postBridge({ type: "download_end", transferId: transferId, fileName: name || "", mimeType: mime || "" })) return;
+      if (window.MuseAndroid && typeof window.MuseAndroid.reportDownloadEnd === "function") {
+        window.MuseAndroid.reportDownloadEnd(transferId, name || "", mime || "");
+      }
+    };
+    const sendError = (msg) => {
+      if (postBridge({ type: "download_error", transferId: transferId, message: String(msg || "unknown") })) return;
+      if (window.MuseAndroid && typeof window.MuseAndroid.reportDownloadError === "function") {
+        window.MuseAndroid.reportDownloadError(transferId, String(msg || "unknown"));
+      }
+    };
+
+    try {
+      let blob = window.__museBlobRegistry && window.__museBlobRegistry.get(url);
+      if (!blob) {
+        const res = await origFetch(url);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        blob = await res.blob();
+      }
+      const CHUNK_SIZE = 384 * 1024;
+      const total = blob.size || 0;
+      for (let offset = 0; offset < total; offset += CHUNK_SIZE) {
+        const slice = blob.slice(offset, Math.min(offset + CHUNK_SIZE, total));
+        const b64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          const timer = setTimeout(() => {
+            try { reader.abort(); } catch (_) {}
+            reject(new Error("FileReader timeout"));
+          }, 30000);
+          reader.onload = () => {
+            clearTimeout(timer);
+            const out = String(reader.result || "");
+            const idx = out.indexOf(",");
+            resolve(idx >= 0 ? out.slice(idx + 1) : out);
+          };
+          reader.onabort = () => {
+            clearTimeout(timer);
+            reject(new Error("FileReader aborted"));
+          };
+          reader.onerror = () => {
+            clearTimeout(timer);
+            reject(reader.error || new Error("FileReader error"));
+          };
+          reader.readAsDataURL(slice);
+        });
+        if (b64) sendChunk(b64);
+      }
+      sendEnd(suggestedName || "", (blob && blob.type) || mimeType || "");
+    } catch (err) {
+      sendError(err && err.message ? err.message : String(err));
+    }
+  };
+
+  setInterval(scanPage, 1600);
+  setTimeout(scanPage, 600);
+})();

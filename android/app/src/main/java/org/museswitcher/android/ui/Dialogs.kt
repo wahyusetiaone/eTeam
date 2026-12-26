@@ -1,0 +1,585 @@
+package org.museswitcher.android.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.SystemUpdate
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuAnchorType
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import org.museswitcher.android.data.AccountRecord
+import org.museswitcher.android.data.QuickPromptRecord
+import org.museswitcher.android.data.ReleaseUpdateInfo
+import org.museswitcher.android.data.localizedFor
+import org.museswitcher.android.ui.theme.AtelierDanger
+import java.util.UUID
+
+private val COMMON_TIMEZONES_ZH = listOf(
+    "" to "跟随系统时区（默认）",
+    "America/Los_Angeles" to "美国西部 · 洛杉矶",
+    "America/New_York" to "美国东部 · 纽约",
+    "Europe/London" to "英国 · 伦敦",
+    "Europe/Berlin" to "德国 · 柏林",
+    "Asia/Singapore" to "新加坡",
+    "Asia/Seoul" to "韩国 · 首尔",
+    "Asia/Tokyo" to "日本 · 东京",
+    "Asia/Hong_Kong" to "中国香港",
+    "Asia/Taipei" to "中国台北",
+    "Asia/Shanghai" to "中国上海",
+    "Asia/Ho_Chi_Minh" to "越南 · 胡志明市",
+    "UTC" to "UTC",
+)
+
+private val COMMON_TIMEZONES_EN = listOf(
+    "" to "Follow System Timezone (Default)",
+    "America/Los_Angeles" to "US West · Los Angeles",
+    "America/New_York" to "US East · New York",
+    "Europe/London" to "UK · London",
+    "Europe/Berlin" to "Germany · Berlin",
+    "Asia/Singapore" to "Singapore",
+    "Asia/Seoul" to "South Korea · Seoul",
+    "Asia/Tokyo" to "Japan · Tokyo",
+    "Asia/Hong_Kong" to "Hong Kong",
+    "Asia/Taipei" to "Taipei",
+    "Asia/Shanghai" to "Shanghai",
+    "Asia/Ho_Chi_Minh" to "Vietnam · Ho Chi Minh",
+    "UTC" to "UTC",
+)
+
+private val COMMON_TIMEZONES_KO = listOf(
+    "" to "시스템 시간대 따르기(기본값)",
+    "America/Los_Angeles" to "미국 서부 · 로스앤젤레스",
+    "America/New_York" to "미국 동부 · 뉴욕",
+    "Europe/London" to "영국 · 런던",
+    "Europe/Berlin" to "독일 · 베를린",
+    "Asia/Singapore" to "싱가포르",
+    "Asia/Seoul" to "대한민국 · 서울",
+    "Asia/Tokyo" to "일본 · 도쿄",
+    "Asia/Hong_Kong" to "홍콩",
+    "Asia/Taipei" to "타이베이",
+    "Asia/Shanghai" to "중국 · 상하이",
+    "Asia/Ho_Chi_Minh" to "베트남 · 호찌민",
+    "UTC" to "UTC",
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AccountEditorSheet(
+    editing: AccountRecord?,
+    defaultAlias: String,
+    locale: UiLocale,
+    onDismiss: () -> Unit,
+    onSave: (alias: String, note: String, timezone: String?, proxyUrl: String?, cookieText: String) -> Unit,
+) {
+    var alias by remember(editing) { mutableStateOf(editing?.alias ?: "") }
+    var note by remember(editing) { mutableStateOf(editing?.note ?: "") }
+    var timezone by remember(editing) { mutableStateOf(editing?.timezone ?: "") }
+    var proxyUrl by remember(editing) { mutableStateOf(editing?.proxyUrl ?: "") }
+    var cookieText by remember(editing) { mutableStateOf("") }
+    var tzExpanded by remember { mutableStateOf(false) }
+
+    val tzList = when (locale) {
+        UiLocale.CHINESE -> COMMON_TIMEZONES_ZH
+        UiLocale.ENGLISH -> COMMON_TIMEZONES_EN
+        UiLocale.KOREAN -> COMMON_TIMEZONES_KO
+    }
+    val selectedTzLabel = tzList.firstOrNull { it.first == timezone }?.second
+        ?: timezone.ifBlank { tzList.first().second }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = if (editing == null) {
+                    AppLang.tr(locale, "新增 Muse 账号", "Add Muse Account", "Muse 계정 추가")
+                } else {
+                    AppLang.tr(locale, "编辑账号信息", "Edit Account", "계정 편집")
+                },
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            OutlinedTextField(
+                value = alias,
+                onValueChange = { alias = it },
+                label = { Text(AppLang.tr(locale, "账号别名", "Account Alias", "계정 별칭")) },
+                placeholder = { Text(defaultAlias) },
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            OutlinedTextField(
+                value = note,
+                onValueChange = { note = it },
+                label = { Text(AppLang.tr(locale, "备注（选填）", "Note (optional)", "메모(선택 사항)")) },
+                placeholder = { Text(AppLang.tr(locale, "如：Plus 主力 / 备用号", "e.g. Main / Backup", "예: 주 계정 / 예비 계정")) },
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            ExposedDropdownMenuBox(
+                expanded = tzExpanded,
+                onExpandedChange = { tzExpanded = it },
+            ) {
+                OutlinedTextField(
+                    value = selectedTzLabel,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text(AppLang.tr(locale, "锁定时区（选填）", "Lock Timezone (optional)", "시간대 고정(선택 사항)")) },
+                    trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = tzExpanded) },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+                        .fillMaxWidth(),
+                )
+                ExposedDropdownMenu(
+                    expanded = tzExpanded,
+                    onDismissRequest = { tzExpanded = false },
+                ) {
+                    tzList.forEach { (tzValue, label) ->
+                        DropdownMenuItem(
+                            text = { Text(label) },
+                            onClick = {
+                                timezone = tzValue
+                                tzExpanded = false
+                            },
+                        )
+                    }
+                }
+            }
+            OutlinedTextField(
+                value = proxyUrl,
+                onValueChange = { proxyUrl = it },
+                label = { Text(AppLang.tr(locale, "单账号代理（选填）", "Account Proxy (optional)", "계정별 프록시(선택 사항)")) },
+                placeholder = { Text(AppLang.tr(locale, "http://127.0.0.1:7890 或 socks5://user:pass@host:port", "http://127.0.0.1:7890 or socks5://user:pass@host:port", "http://127.0.0.1:7890 또는 socks5://user:pass@host:port")) },
+                supportingText = {
+                    Text(
+                        AppLang.tr(
+                            locale,
+                            "支持 HTTP / HTTPS / SOCKS5（含账号密码），切换账号时自动切换代理；留空跟随系统网络。",
+                            "Supports HTTP/HTTPS/SOCKS5 (with auth). Switches automatically when changing accounts; leave blank for system network.",
+                            "HTTP/HTTPS/SOCKS5(인증 포함)를 지원합니다. 계정 전환 시 프록시도 자동으로 전환됩니다. 비워 두면 시스템 네트워크를 사용합니다.",
+                        )
+                    )
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                listOf(
+                    AppLang.tr(locale, "跟随系统", "Direct", "시스템 네트워크") to "",
+                    "Clash 7890" to "http://127.0.0.1:7890",
+                    "v2ray 10808" to "socks5://127.0.0.1:10808",
+                ).forEach { (lbl, preset) ->
+                    FilterChip(
+                        selected = proxyUrl.trim() == preset,
+                        onClick = { proxyUrl = preset },
+                        label = { Text(lbl, style = MaterialTheme.typography.labelSmall) },
+                    )
+                }
+            }
+            OutlinedTextField(
+                value = cookieText,
+                onValueChange = { cookieText = it },
+                label = { Text(AppLang.tr(locale, "粘贴导入 Cookie（可选）", "Paste Cookies (optional)", "쿠키 붙여넣기(선택 사항)")) },
+                placeholder = { Text(AppLang.tr(locale, "支持 JSON / Netscape cookies.txt / Cookie Header", "JSON / Netscape cookies.txt / Cookie Header", "JSON / Netscape cookies.txt / Cookie Header")) },
+                minLines = 3,
+                maxLines = 5,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                OutlinedButton(
+                    onClick = onDismiss,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.weight(1f),
+                ) { Text(AppLang.tr(locale, "取消", "Cancel", "취소")) }
+                Button(
+                    onClick = {
+                        val cleanAlias = alias.trim().ifEmpty { defaultAlias }
+                        onSave(
+                            cleanAlias,
+                            note.trim(),
+                            timezone.trim().ifEmpty { null },
+                            proxyUrl.trim().ifEmpty { null },
+                            cookieText.trim(),
+                        )
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.weight(1.4f),
+                ) {
+                    Text(
+                        if (editing == null) {
+                            AppLang.tr(locale, "创建并打开", "Create & Open", "만들고 열기")
+                        } else {
+                            AppLang.tr(locale, "保存修改", "Save Changes", "변경 사항 저장")
+                        }
+                    )
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun QuickPromptsSheet(
+    prompts: List<QuickPromptRecord>,
+    locale: UiLocale,
+    onDismiss: () -> Unit,
+    onInsertPrompt: (QuickPromptRecord) -> Unit,
+    onSavePrompts: (List<QuickPromptRecord>) -> Unit,
+) {
+    var adding by remember { mutableStateOf(false) }
+    var newLabel by remember { mutableStateOf("") }
+    var newText by remember { mutableStateOf("") }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 18.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = AppLang.tr(locale, "快捷指令（点击填入输入框）", "Quick Prompts (tap to insert)", "바로가기 프롬프트(눌러서 입력)"),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        text = AppLang.tr(locale, "通过 .musebackup / WebDAV 与桌面端同步互通", "Synced with Desktop via .musebackup / WebDAV", ".musebackup / WebDAV를 통해 데스크톱과 동기화됩니다"),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                OutlinedButton(
+                    onClick = { adding = !adding },
+                    shape = RoundedCornerShape(10.dp),
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(if (adding) AppLang.tr(locale, "收起", "Close", "접기") else AppLang.tr(locale, "新增", "New", "추가"))
+                }
+            }
+
+            if (adding) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .padding(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    OutlinedTextField(
+                        value = newLabel,
+                        onValueChange = { newLabel = it },
+                        label = { Text(AppLang.tr(locale, "指令名称", "Prompt Name", "프롬프트 이름")) },
+                        singleLine = true,
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    OutlinedTextField(
+                        value = newText,
+                        onValueChange = { newText = it },
+                        label = { Text(AppLang.tr(locale, "填入内容", "Prompt Text", "프롬프트 내용")) },
+                        minLines = 2,
+                        maxLines = 4,
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Button(
+                        enabled = newLabel.trim().isNotEmpty() && newText.trim().isNotEmpty(),
+                        onClick = {
+                            val item = QuickPromptRecord(
+                                id = "qp_${UUID.randomUUID().toString().take(8)}",
+                                label = newLabel.trim(),
+                                content = newText.trim(),
+                            )
+                            onSavePrompts(prompts + item)
+                            newLabel = ""
+                            newText = ""
+                            adding = false
+                        },
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(AppLang.tr(locale, "保存快捷指令", "Save Prompt", "프롬프트 저장"))
+                    }
+                }
+            }
+
+            if (prompts.isEmpty()) {
+                Text(
+                    text = AppLang.tr(locale, "暂无快捷指令，点击右上角「新增」创建常用提示词。", "No quick prompts yet. Tap New to add one.", "바로가기 프롬프트가 없습니다. 상단의 「추가」를 눌러 만드세요."),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 12.dp),
+                )
+            } else {
+                prompts.forEach { item ->
+                    val localized = item.localizedFor(locale)
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(MaterialTheme.colorScheme.background)
+                            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp))
+                            .clickable { onInsertPrompt(localized) }
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = localized.label,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                text = localized.content,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                        IconButton(
+                            onClick = { onSavePrompts(prompts.filterNot { it.id == item.id }) },
+                            modifier = Modifier.size(32.dp),
+                        ) {
+                            Icon(
+                                Icons.Default.Delete,
+                                contentDescription = AppLang.tr(locale, "删除", "Delete", "삭제"),
+                                tint = AtelierDanger,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(14.dp))
+        }
+    }
+}
+
+@Composable
+fun UpdateAvailableDialog(
+    info: ReleaseUpdateInfo,
+    downloadProgress: Float?,
+    locale: UiLocale,
+    onDismiss: () -> Unit,
+    onInstallNow: () -> Unit,
+    onOpenInBrowser: () -> Unit,
+) {
+    val isDownloading = downloadProgress != null
+    AlertDialog(
+        onDismissRequest = { if (!isDownloading) onDismiss() },
+        containerColor = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(20.dp),
+        icon = {
+            Icon(
+                Icons.Default.SystemUpdate,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        },
+        title = {
+            Text(
+                text = AppLang.tr(locale, "发现新版本 ${info.tagName}", "Update Available: ${info.tagName}", "새 버전 사용 가능: ${info.tagName}"),
+                fontWeight = FontWeight.Bold,
+            )
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val notes = info.notesFor(locale != UiLocale.CHINESE)
+                if (notes.isNotBlank()) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 260.dp)
+                            .verticalScroll(rememberScrollState()),
+                    ) {
+                        Text(
+                            text = notes,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                if (downloadProgress != null) {
+                    HorizontalDivider(thickness = 0.5.dp)
+                    val pct = (downloadProgress * 100f).toInt().coerceIn(0, 100)
+                    Text(
+                        text = AppLang.tr(
+                            locale,
+                            "正在下载并校验 SHA-256（$pct%）…",
+                            "Downloading & verifying SHA-256 ($pct%)…",
+                            "다운로드 및 SHA-256 검증 중($pct%)…",
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    LinearProgressIndicator(
+                        progress = { downloadProgress.coerceIn(0f, 1f) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                enabled = !isDownloading,
+                shape = RoundedCornerShape(10.dp),
+                onClick = {
+                    if (info.apkDownloadUrl != null) onInstallNow() else onOpenInBrowser()
+                },
+            ) {
+                Text(
+                    if (info.apkDownloadUrl != null) {
+                        AppLang.tr(locale, "立即更新", "Update Now", "지금 업데이트")
+                    } else {
+                        AppLang.tr(locale, "前往下载", "Open Release", "릴리스 페이지 열기")
+                    }
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(
+                enabled = !isDownloading,
+                onClick = onDismiss,
+            ) {
+                Text(AppLang.tr(locale, "稍后", "Later", "나중에"))
+            }
+        },
+    )
+}
+
+@Composable
+fun PassphraseDialog(
+    title: String,
+    subtitle: String,
+    confirmLabel: String,
+    locale: UiLocale,
+    onDismiss: () -> Unit,
+    onConfirm: (String) -> Unit,
+) {
+    var pass by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.surface,
+        shape = RoundedCornerShape(20.dp),
+        title = { Text(title, fontWeight = FontWeight.Bold) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                OutlinedTextField(
+                    value = pass,
+                    onValueChange = { pass = it },
+                    label = { Text(AppLang.tr(locale, "备份加密口令（至少 4 位）", "Backup Passphrase (min 4 chars)", "백업 암호(최소 4자)")) },
+                    visualTransformation = PasswordVisualTransformation(),
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                enabled = pass.trim().length >= 4,
+                shape = RoundedCornerShape(10.dp),
+                onClick = { onConfirm(pass.trim()) },
+            ) {
+                Text(confirmLabel)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(AppLang.tr(locale, "取消", "Cancel", "취소")) }
+        },
+    )
+}

@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "outDir": "dist-tests",
+    "rootDir": "src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": [
+    "src/shared/**/*.ts",
+    "src/mobile/transport.ts",
+    "src/renderer/mermaid-lite.ts",
+    "src/renderer/group-markdown.ts",
+    "src/renderer/group-share-card.ts",
+    "src/renderer/i18n-dom.ts",
+    "src/renderer/i18n-dom-ko.ts",
+    "src/tests/**/*.ts"
+  ]
+}
