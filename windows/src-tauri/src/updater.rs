@@ -9,7 +9,7 @@ use std::process::Command;
 use std::time::Duration;
 
 const GITHUB_RELEASE_API: &str =
-  "https://api.github.com/repos/lucaisgrowing/muse-switcher/releases/latest";
+  "https://api.github.com/repos/wahyusetiaone/eTeam/releases/latest";
 
 fn normalize_proxy_entry(raw: &str) -> Option<String> {
   let trimmed = raw.trim().trim_matches('"');
@@ -94,8 +94,8 @@ fn is_trusted_updater_hop(raw: &str) -> bool {
     return false;
   }
   match u.host_str() {
-    Some("api.github.com") => u.path().starts_with("/repos/lucaisgrowing/muse-switcher/"),
-    Some("github.com") => u.path().starts_with("/lucaisgrowing/muse-switcher/releases/download/"),
+    Some("api.github.com") => u.path().starts_with("/repos/wahyusetiaone/eTeam/"),
+    Some("github.com") => u.path().starts_with("/wahyusetiaone/eTeam/releases/download/"),
     Some("objects.githubusercontent.com" | "release-assets.githubusercontent.com") => true,
     _ => false,
   }
@@ -115,7 +115,7 @@ fn build_updater_client(timeout_secs: u64, http1_only: bool, proxy_url: Option<&
     .timeout(Duration::from_secs(timeout_secs))
     .connect_timeout(Duration::from_secs(15))
     .redirect(redirect_policy)
-    .user_agent("Muse-Switcher-Windows");
+    .user_agent("eTeam-Windows");
   if http1_only {
     builder = builder.http1_only();
   }
@@ -259,7 +259,7 @@ fn is_trusted_release_url(raw: &str) -> bool {
     return false;
   }
   match u.host_str() {
-    Some("github.com") => u.path().starts_with("/lucaisgrowing/muse-switcher/releases/download/"),
+    Some("github.com") => u.path().starts_with("/wahyusetiaone/eTeam/releases/download/"),
     Some("objects.githubusercontent.com" | "release-assets.githubusercontent.com") => true,
     _ => false,
   }
@@ -309,7 +309,7 @@ where
   if !is_trusted_release_url(download_url) {
     return Err("更新下载地址非受信任的 GitHub 官方域名，已拦截".into());
   }
-  let out_path = std::env::temp_dir().join(format!("Muse-Switcher-Update-{}.exe", now_ms()));
+  let out_path = std::env::temp_dir().join(format!("eTeam-Update-{}.exe", now_ms()));
   let mut last_err = String::from("下载更新包失败");
   let mut downloaded_ok = false;
   let mut actual_sha256 = String::new();
@@ -420,7 +420,7 @@ where
   }
   on_progress(0.99, format!("SHA-256 校验通过（{}…），正在自动静默覆盖升级…", &actual_sha256[..10]));
   // /P = Tauri NSIS passive mode (progress bar only, no Next/Finish clicks);
-  // /R = automatically relaunch Muse Switcher after upgrade completes.
+  // /R = automatically relaunch eTeam after upgrade completes.
   Command::new(&out_path)
     .arg("/P")
     .arg("/R")

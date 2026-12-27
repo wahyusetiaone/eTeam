@@ -104,8 +104,8 @@ object UpdateInstaller {
         val expectedSha256 = resolveExpectedSha256(info, locale)
 
         val updatesDir = File(context.cacheDir, "updates").apply { mkdirs() }
-        val finalApk = File(updatesDir, "muse-switcher-update.apk")
-        val tmpApk = File(updatesDir, "muse-switcher-update.apk.tmp")
+        val finalApk = File(updatesDir, "eteam-update.apk")
+        val tmpApk = File(updatesDir, "eteam-update.apk.tmp")
         tmpApk.delete()
 
         val md = MessageDigest.getInstance("SHA-256")

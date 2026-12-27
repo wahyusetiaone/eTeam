@@ -208,7 +208,7 @@ func cookieSpec(from cookie: HTTPCookie) -> CookieSpec {
 }
 
 func formatCookiesAsNetscape(_ cookies: [CookieSpec]) -> String {
-  var lines = ["# Netscape HTTP Cookie File", "# Exported by Muse Switcher"]
+  var lines = ["# Netscape HTTP Cookie File", "# Exported by eTeam"]
   for c in cookies {
     let prefix = c.httpOnly ? "#HttpOnly_" : ""
     let includeSub = (c.hostOnly != true && c.domain.hasPrefix(".")) ? "TRUE" : "FALSE"

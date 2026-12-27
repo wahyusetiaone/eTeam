@@ -1995,7 +1995,7 @@ impl AppManager {
         match app
           .notification()
           .builder()
-          .title("Muse Switcher 测试通知")
+          .title("eTeam 测试通知")
           .body("Windows 系统桌面通知已正常工作，后台任务完成或等待授权时会在这里提醒你。")
           .show()
         {
@@ -2779,7 +2779,7 @@ impl AppManager {
           if let Some(m) = arg0.get("mobileBaseUrl").and_then(|v| v.as_str()) {
             let trimmed = m.trim();
             st.store.settings.relay.mobile_base_url = if trimmed.is_empty() {
-              "https://museswitcher.org/mobile/".into()
+              "https://wahyusetiaone.github.io/eTeam/mobile/".into()
             } else {
               trimmed.to_string()
             };

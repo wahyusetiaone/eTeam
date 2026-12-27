@@ -139,7 +139,7 @@ fun MainScreen(
                     ) {
                         Column {
                             Text(
-                                text = "Muse Switcher",
+                                text = "eTeam",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -265,7 +265,7 @@ fun MainScreen(
                             ) {
                                 Image(
                                     painter = painterResource(id = R.mipmap.ic_launcher_foreground),
-                                    contentDescription = "Muse Switcher",
+                                    contentDescription = "eTeam",
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .graphicsLayer(scaleX = 1.55f, scaleY = 1.55f),
@@ -279,7 +279,7 @@ fun MainScreen(
                                     .clickable { onOpenDrawer() },
                             ) {
                                 Text(
-                                    text = "Muse Switcher",
+                                    text = "eTeam",
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     maxLines = 1,
@@ -704,7 +704,7 @@ private fun EmptyAccountsView(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "Muse Switcher for Android",
+            text = "eTeam for Android",
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
         )

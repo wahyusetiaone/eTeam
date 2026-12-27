@@ -63,7 +63,7 @@ object MuseNotificationHelper {
             AppLang.tr(locale, "「$alias」已回复完成", "$alias finished replying", "「$alias」 응답 완료")
         }
         val body = if (isApproval) {
-            AppLang.tr(locale, "点击直达该账号查看并确认授权", "Tap to open Muse Switcher and review the request.", "눌러서 Muse Switcher를 열고 권한 요청을 확인하세요.")
+            AppLang.tr(locale, "点击直达该账号查看并确认授权", "Tap to open eTeam and review the request.", "눌러서 eTeam를 열고 권한 요청을 확인하세요.")
         } else {
             AppLang.tr(locale, "点击直接切回该账号查看最新回复", "Tap to return to this account's conversation.", "눌러서 해당 계정의 대화로 돌아가 최신 응답을 확인하세요.")
         }

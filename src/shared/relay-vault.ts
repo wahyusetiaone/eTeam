@@ -133,7 +133,7 @@ export function buildAccountVaultDocuments(params: {
   const slug = sanitizeVaultSlug(account.alias, account.id);
 
   const soulBody = (soulMd || "").trim() ||
-    `# Soul · ${account.alias}\n\n- 账号别名：${account.alias}\n- 备注：${account.note || "无"}\n- 角色定位：通用 AI 协作助手（可在 Muse Switcher 共享接力库中自定义人设与长期记忆）\n`;
+    `# Soul · ${account.alias}\n\n- 账号别名：${account.alias}\n- 备注：${account.note || "无"}\n- 角色定位：通用 AI 协作助手（可在 eTeam 共享接力库中自定义人设与长期记忆）\n`;
 
   const enabledSkills = skills.filter((s) => s.enabled);
   const skillsLines = [

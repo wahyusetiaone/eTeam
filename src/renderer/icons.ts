@@ -1,5 +1,5 @@
 /**
- * Crisp uniform-stroke SVG icon set + sculpted Muse Switcher brand logo.
+ * Crisp uniform-stroke SVG icon set + sculpted eTeam brand logo.
  */
 
 export const BRAND_LOGO_SVG = `

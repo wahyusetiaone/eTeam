@@ -61,9 +61,9 @@ pub fn run() {
     .plugin(tauri_plugin_notification::init())
     .manage(Arc::clone(&mgr))
     .setup(move |app| {
-      let show_item = MenuItemBuilder::with_id("tray_toggle", "显示 / 隐藏 Muse Switcher").build(app)?;
+      let show_item = MenuItemBuilder::with_id("tray_toggle", "显示 / 隐藏 eTeam").build(app)?;
       let upd_item = MenuItemBuilder::with_id("tray_update", "检查更新…").build(app)?;
-      let quit_item = MenuItemBuilder::with_id("tray_quit", "退出 Muse Switcher").build(app)?;
+      let quit_item = MenuItemBuilder::with_id("tray_quit", "退出 eTeam").build(app)?;
       let tray_menu = MenuBuilder::new(app)
         .item(&show_item)
         .item(&upd_item)
@@ -73,7 +73,7 @@ pub fn run() {
 
       let mgr_tray = Arc::clone(&mgr);
       let mut tray_builder = TrayIconBuilder::with_id("muse-switcher-tray")
-        .tooltip("Muse Switcher")
+        .tooltip("eTeam")
         .menu(&tray_menu)
         .on_menu_event(move |app_handle, ev| match ev.id().as_ref() {
           "tray_toggle" => toggle_main_window(app_handle),
@@ -109,7 +109,7 @@ pub fn run() {
       let _ = tray_builder.build(app)?;
 
       let main_window = tauri::window::WindowBuilder::new(app, "main")
-        .title("Muse Switcher")
+        .title("eTeam")
         .inner_size(1360.0, 880.0)
         .min_inner_size(980.0, 640.0)
         .build()?;
@@ -210,7 +210,7 @@ pub fn run() {
     })
     .invoke_handler(tauri::generate_handler![muse_dispatch])
     .build(tauri::generate_context!())
-    .expect("error while building Muse Switcher Windows app")
+    .expect("error while building eTeam Windows app")
     .run(|app_handle, event| {
       if matches!(event, tauri::RunEvent::Exit) {
         if let Some(tray) = app_handle.remove_tray_by_id("muse-switcher-tray") {
@@ -495,7 +495,7 @@ fn encode_wide_z(s: &str) -> Vec<u16> {
   s.encode_utf16().chain(std::iter::once(0)).collect()
 }
 
-/// Ensures only one Muse Switcher process runs per Windows user session.
+/// Ensures only one eTeam process runs per Windows user session.
 /// If an existing instance is already running (foreground or hidden in tray),
 /// signals it to restore & focus its main window and returns `false` so the
 /// duplicate launch exits immediately without creating a second tray icon.
@@ -550,7 +550,7 @@ fn acquire_single_instance_or_wake_existing() -> bool {
         let _ = CloseHandle(ev);
       }
     } else {
-      let title = encode_wide_z("Muse Switcher");
+      let title = encode_wide_z("eTeam");
       let hwnd = unsafe { FindWindowW(std::ptr::null(), title.as_ptr()) };
       if !hwnd.is_null() {
         unsafe {

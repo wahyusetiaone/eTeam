@@ -1,11 +1,11 @@
-# Muse Switcher
+# eTeam
 
 > Ultra-light native macOS 14+ (~3 MB) & Windows 10/11 (~3.8 MB) desktop client for Meta Muse (muse.ai) with OS-level multi-account container isolation, instant switching, quota tracking & cross-account handoff, multi-account group chat orchestration, SKILL.md & plugins, and encrypted WebDAV sync. Zero Electron, open-source (MIT).
 
-- Homepage (English): https://museswitcher.org/
-- Homepage (中文): https://museswitcher.org/zh.html
-- GitHub Repository: https://github.com/lucaisgrowing/muse-switcher
-- Latest Release: https://github.com/lucaisgrowing/muse-switcher/releases/latest
+- Homepage (English): https://wahyusetiaone.github.io/eTeam/
+- Homepage (中文): https://wahyusetiaone.github.io/eTeam/zh.html
+- GitHub Repository: https://github.com/wahyusetiaone/eTeam
+- Latest Release: https://github.com/wahyusetiaone/eTeam/releases/latest
 - License: MIT
 - Platforms: macOS 14.0+ (Apple Silicon), Windows 10/11 (x64)
 - Tech Stack: macOS (Swift 6, AppKit, WebKit `WKWebView` / `WKWebsiteDataStore`, CryptoKit) + Windows (Tauri v2, Rust, Edge WebView2) + shared Vite + TypeScript UI
@@ -24,9 +24,9 @@
 
 ## Frequently Asked Questions
 
-- **How does Muse Switcher isolate multiple Meta Muse accounts?**
+- **How does eTeam isolate multiple Meta Muse accounts?**
   Each account is assigned an independent `WKWebsiteDataStore(forIdentifier: UUID)` provided natively by macOS 14+ WebKit, so cookies and site storage never leak across accounts.
-- **Why is Muse Switcher only ~2.7 MB?**
+- **Why is eTeam only ~2.7 MB?**
   It is compiled directly as a native macOS Swift 6 + AppKit binary using macOS's system WebKit engine instead of bundling Electron/Chromium.
 - **How do I avoid same-IP rate limits when switching multiple Muse accounts?**
   You can assign an independent HTTP or SOCKS5 proxy per account, or keep the default same-IP warm cap (2 accounts) with background quiet mode enabled.

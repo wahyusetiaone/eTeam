@@ -189,7 +189,7 @@ fn tool_definitions() -> Value {
   json!([
     {
       "name": "muse_list_accounts",
-      "description": "List signed-in Meta Muse accounts in Muse Switcher with remaining quota and current status.",
+      "description": "List signed-in Meta Muse accounts in eTeam with remaining quota and current status.",
       "inputSchema": { "type": "object", "properties": {} }
     },
     {
@@ -217,7 +217,7 @@ fn tool_definitions() -> Value {
     },
     {
       "name": "muse_switch_account",
-      "description": "Switch the active foreground account in Muse Switcher.",
+      "description": "Switch the active foreground account in eTeam.",
       "inputSchema": {
         "type": "object",
         "properties": {

@@ -1,7 +1,7 @@
 import AppKit
 import Foundation
 
-/// Strictly sandboxed local computer bridge for Muse Switcher (macOS).
+/// Strictly sandboxed local computer bridge for eTeam (macOS).
 /// Every filesystem and shell path is canonicalized (symlink-resolved) and checked
 /// with component-boundary prefix matching against user-configured whitelisted directories.
 enum LocalBridgeService {

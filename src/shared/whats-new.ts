@@ -34,6 +34,24 @@ export interface WhatsNewRelease {
  */
 export const WHATS_NEW_RELEASES: readonly WhatsNewRelease[] = [
   {
+    version: "0.1.0",
+    headlineZh: "eTeam v0.1.0",
+    headlineEn: "eTeam v0.1.0",
+    items: [
+      {
+        id: "eteam-first-release",
+        badgeZh: "首个版本",
+        badgeEn: "FIRST",
+        titleZh: "eTeam 首个版本",
+        titleEn: "First eTeam Release",
+        descZh: "全部功能保留，更新通道切换至 eTeam 自己的仓库。",
+        descEn: "All features retained; updates now come from the eTeam repository.",
+        actionLabelZh: "知道了",
+        actionLabelEn: "Got it",
+      },
+    ],
+  },
+  {
     version: "1.9.9",
     headlineZh: "v1.9.9 新功能指引",
     headlineEn: "What's New in v1.9.9",

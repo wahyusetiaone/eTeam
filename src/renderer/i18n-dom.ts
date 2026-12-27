@@ -1,5 +1,5 @@
 /**
- * Comprehensive non-Chinese UI localization pass for Muse Switcher.
+ * Comprehensive non-Chinese UI localization pass for eTeam.
  * English and Korean passes translate the desktop shell while leaving
  * user-authored names, emails, and chat contents untouched.
  */
@@ -98,7 +98,7 @@ const EXACT_PHRASES: Record<string, string> = {
     "Override DOM selectors (JSON arrays) if muse.ai frontend updates break composer or reply detection in group chat.",
   "保存适配覆盖": "Save Overrides",
   "喜欢欢迎点个 Star 支持，有新需求或问题欢迎提交 Issue。":
-    "Star on GitHub if you like Muse Switcher, or open an Issue for feedback & feature requests.",
+    "Star on GitHub if you like eTeam, or open an Issue for feedback & feature requests.",
   "开源仓库与反馈": "Open Source & Feedback",
   "数据目录：": "Data Dir:",
   "Skills 目录：": "Skills Dir:",
@@ -319,7 +319,7 @@ const EXACT_PHRASES: Record<string, string> = {
   "下载管理 · 保存至「下载」文件夹": "Downloads · Saved to Downloads folder",
   "清空已完成": "Clear Finished",
   "打开下载文件夹": "Open Downloads Folder",
-  "软件更新 · Muse Switcher": "Software Update · Muse Switcher",
+  "软件更新 · eTeam": "Software Update · eTeam",
   "⚠️ 自动更新失败（未重启）": "⚠️ Auto-update failed (not restarted)",
   "点击下方「重试自动更新」将自动启用兼容通道重试；若网络仍受限，可点「前往 GitHub」手动下载安装包覆盖安装。":
     'Click "Retry Update" below, or open GitHub Releases to download and install manually.',

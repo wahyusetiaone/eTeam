@@ -186,7 +186,7 @@ enum RelayVaultService {
     let slug = sanitizeVaultSlug(alias: account.alias, accountId: account.id)
     let trimmedSoul = soulMd.trimmingCharacters(in: .whitespacesAndNewlines)
     let soulBody = trimmedSoul.isEmpty
-      ? "# Soul · \(account.alias)\n\n- 账号别名：\(account.alias)\n- 备注：\(account.note.isEmpty ? "无" : account.note)\n- 角色定位：通用 AI 协作助手（可在 Muse Switcher 共享接力库中自定义人设与长期记忆）\n"
+      ? "# Soul · \(account.alias)\n\n- 账号别名：\(account.alias)\n- 备注：\(account.note.isEmpty ? "无" : account.note)\n- 角色定位：通用 AI 协作助手（可在 eTeam 共享接力库中自定义人设与长期记忆）\n"
       : (trimmedSoul + "\n")
 
     let enabledSkills = skills.filter { $0.enabled }

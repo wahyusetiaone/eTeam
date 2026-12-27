@@ -7,7 +7,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
-val appVersionName: String = providers.gradleProperty("appVersionName").orElse("1.0.0").get()
+val appVersionName: String = providers.gradleProperty("appVersionName").orElse("0.1.0").get()
 val appVersionCode: Int = providers.gradleProperty("appVersionCode").map { it.toInt() }.orElse(1).get()
 
 android {
@@ -15,7 +15,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "org.museswitcher.android"
+        applicationId = "id.biz.yuka.eteam"
         minSdk = 26
         targetSdk = 35
         versionCode = appVersionCode

@@ -9,7 +9,7 @@ final class RelayService: @unchecked Sendable {
   typealias RpcHandler = @MainActor (_ method: String, _ params: [String: Any]) async -> (ok: Bool, data: Any?, error: String?)
   typealias StateChangeHandler = @MainActor (_ state: RelayState) -> Void
 
-  private let queue = DispatchQueue(label: "com.lucaisgrowing.muse-switcher.relay", qos: .userInitiated)
+  private let queue = DispatchQueue(label: "id.biz.yuka.eteam.relay", qos: .userInitiated)
   private var listener: NWListener?
   private var lanRestartTimer: DispatchSourceTimer?
   private var pathMonitor: NWPathMonitor?
@@ -279,7 +279,7 @@ final class RelayService: @unchecked Sendable {
     let rawRelay = config.relayUrl.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !rawRelay.isEmpty else { return nil }
     let base = config.mobileBaseUrl.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      ? "https://museswitcher.org/mobile/"
+      ? "https://wahyusetiaone.github.io/eTeam/mobile/"
       : config.mobileBaseUrl.trimmingCharacters(in: .whitespacesAndNewlines)
     let normBase = base.hasSuffix("/") ? base : (base + "/")
     let encRelay = rawRelay.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? rawRelay
@@ -471,9 +471,7 @@ final class RelayService: @unchecked Sendable {
           let scheme = u.scheme?.lowercased(), (scheme == "http" || scheme == "https"),
           let host = u.host?.lowercased(), !host.isEmpty else { return nil }
     let canonical = u.port != nil ? "\(scheme)://\(host):\(u.port!)" : "\(scheme)://\(host)"
-    if host == "museswitcher.org"
-      || host == "www.museswitcher.org"
-      || host == "lucaisgrowing.github.io"
+    if host == "wahyusetiaone.github.io"
       || host == "localhost"
       || host == "127.0.0.1"
     {
@@ -719,7 +717,7 @@ final class RelayService: @unchecked Sendable {
           "ok": true,
           "ms": ms,
           "detail": supportsHeaderAuth
-            ? "已检测到 Muse Switcher 中继服务 v\(workerVersion)（\(ms)ms，支持 Header 鉴权）"
+            ? "已检测到 eTeam 中继服务 v\(workerVersion)（\(ms)ms，支持 Header 鉴权）"
             : "已检测到旧版 v1 中继 Worker（\(ms)ms，建议执行 npx wrangler deploy 升级至 v2）",
         ])
       } else if statusCode == 404 {
@@ -1149,7 +1147,7 @@ final class RelayService: @unchecked Sendable {
         return
       }
     } else {
-      sendEncryptedError("手机端页面版本过旧（缺少安全时间戳），请下拉刷新或重新打开 museswitcher.org/mobile/ 升级后再试")
+      sendEncryptedError("手机端页面版本过旧（缺少安全时间戳），请下拉刷新或重新打开 wahyusetiaone.github.io/eTeam/mobile/ 升级后再试")
       return
     }
     let replayKey = "\(reqId):\(ivB64)"

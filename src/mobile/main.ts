@@ -235,7 +235,7 @@ interface RelayMobileMirrorData {
 type ViewMode = "account_chat" | "spaces" | "groups" | "group_chat" | "account_settings" | "relay_settings";
 
 const LAST_ACC_KEY = "muse_mobile_last_account_v1";
-const GITHUB_REPO_URL = "https://github.com/lucaisgrowing/muse-switcher";
+const GITHUB_REPO_URL = "https://github.com/wahyusetiaone/eTeam";
 const GITHUB_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>`;
 
 let transport: RelayTransport | null = null;
@@ -675,7 +675,7 @@ function renderBrandBar(): string {
     <div class="brand-bar">
       <div class="brand-bar-left">
         <img class="brand-mini-ico" src="./icon-192.png" alt="" />
-        <span class="brand-title">Muse Switcher</span>
+        <span class="brand-title">eTeam</span>
       </div>
       <div class="brand-bar-right">
         ${
@@ -689,7 +689,7 @@ function renderBrandBar(): string {
                 <span>${esc(modeTxt)}</span>
               </span>`
         }
-        <a class="brand-gh-link" href="${GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer" title="Muse Switcher GitHub" aria-label="GitHub 开源仓库">
+        <a class="brand-gh-link" href="${GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer" title="eTeam GitHub" aria-label="GitHub 开源仓库">
           ${GITHUB_SVG}
         </a>
       </div>
@@ -801,7 +801,7 @@ function renderPairingScreen(): string {
       ${renderBrandBar()}
       <div class="header-main-row">
         <div class="header-left">
-          <div class="avatar sm" style="background:transparent"><img src="./icon-192.png" alt="Muse Switcher" /></div>
+          <div class="avatar sm" style="background:transparent"><img src="./icon-192.png" alt="eTeam" /></div>
           <div>
             <div class="header-title">手机互联 · 配对电脑</div>
             <div class="header-sub">通过一个移动端管理电脑上的全部 Muse 账号</div>
@@ -812,7 +812,7 @@ function renderPairingScreen(): string {
     <main class="main-scroll">
       <div class="card">
         <h2>扫码或粘贴配对链接</h2>
-        <p>在电脑端 Muse Switcher 打开顶栏「手机互联」开启服务，直接用手机相机扫描二维码即可自动连接；也可以复制配对链接粘贴在下方：</p>
+        <p>在电脑端 eTeam 打开顶栏「手机互联」开启服务，直接用手机相机扫描二维码即可自动连接；也可以复制配对链接粘贴在下方：</p>
         <div class="field">
           <label for="pair-url-input">完整配对链接（请从电脑端点「复制配对链接」）</label>
           <textarea id="pair-url-input" rows="3" autocapitalize="none" autocorrect="off" placeholder="粘贴电脑端复制的完整链接（必须包含 #pair=... 或 #relay=...&room=...&key=...）"></textarea>
@@ -959,7 +959,7 @@ function renderAccountChatScreen(accountId: string | null): string {
         </div>
       </header>
       <main class="main-scroll">
-        <div class="empty-state">${snapshot ? "电脑端还没有添加 Muse 账号" : "正在连接电脑端 Muse Switcher…"}</div>
+        <div class="empty-state">${snapshot ? "电脑端还没有添加 Muse 账号" : "正在连接电脑端 eTeam…"}</div>
       </main>
       ${renderBottomTabBar()}
       ${renderAccountSwitcherSheet()}
@@ -1690,8 +1690,8 @@ function renderRelaySettingsScreen(): string {
         </div>
       </div>
       <div class="card">
-        <h2>关于 Muse Switcher</h2>
-        <p style="margin-bottom:0">• <strong>iPhone Safari</strong>：点底部「分享」→「添加到主屏幕」，即可全屏秒开并记住配对。<br/>• <strong>开源项目</strong>：<a href="${GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600">github.com/lucaisgrowing/muse-switcher</a></p>
+        <h2>关于 eTeam</h2>
+        <p style="margin-bottom:0">• <strong>iPhone Safari</strong>：点底部「分享」→「添加到主屏幕」，即可全屏秒开并记住配对。<br/>• <strong>开源项目</strong>：<a href="${GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600">github.com/wahyusetiaone/eTeam</a></p>
       </div>
     </main>
     ${renderBottomTabBar()}

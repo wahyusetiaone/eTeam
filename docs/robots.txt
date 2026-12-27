@@ -19,4 +19,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://museswitcher.org/sitemap.xml
+Sitemap: https://wahyusetiaone.github.io/eTeam/sitemap.xml

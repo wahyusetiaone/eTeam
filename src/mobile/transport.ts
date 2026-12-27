@@ -105,7 +105,7 @@ export function buildPairingShareUrl(cfg: ConnectionConfig): string {
   const base =
     typeof window !== "undefined"
       ? `${window.location.origin}${window.location.pathname}`
-      : "https://museswitcher.org/mobile/";
+      : "https://wahyusetiaone.github.io/eTeam/mobile/";
   return `${base}${buildPairingHash(cfg)}`;
 }
 
@@ -341,7 +341,7 @@ export class RelayTransport {
       this.emitStatus({
         connected: true,
         hostOnline: Boolean(msg.hostOnline),
-        error: msg.hostOnline ? null : "电脑端 Muse Switcher 暂未在线",
+        error: msg.hostOnline ? null : "电脑端 eTeam 暂未在线",
       });
       return;
     }
@@ -349,7 +349,7 @@ export class RelayTransport {
       const id = typeof msg.id === "string" ? msg.id : "";
       const errText =
         msg.message === "host_offline"
-          ? "电脑端 Muse Switcher 未在线，请确认电脑已打开应用并开启手机互联"
+          ? "电脑端 eTeam 未在线，请确认电脑已打开应用并开启手机互联"
           : String(msg.message || "中继返回错误");
       if (id && this.pending.has(id)) {
         const p = this.pending.get(id)!;

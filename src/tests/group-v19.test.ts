@@ -152,7 +152,7 @@ test("renderMermaidToSvg renders flowchart, sequence, state, pie safely with zer
 test("renderGroupRichMarkdown escapes XSS, blocks javascript: links, protects URLs with **, and handles lone surrogates", () => {
   const md = [
     "# 结论 <img src=x onerror=alert(1)>",
-    "访问 [恶意](javascript:alert(1)) 与 [官网](https://museswitcher.org/a**b**c) 和 **加粗**",
+    "访问 [恶意](javascript:alert(1)) 与 [官网](https://wahyusetiaone.github.io/eTeam/a**b**c) 和 **加粗**",
     "```mermaid",
     "flowchart TD",
     "  A[需求] --> B[上线]",
@@ -165,7 +165,7 @@ test("renderGroupRichMarkdown escapes XSS, blocks javascript: links, protects UR
   assert.ok(!html.includes("<img"));
   assert.ok(html.includes("&lt;img src=x onerror=alert(1)&gt;"));
   assert.ok(!html.includes('href="javascript:'));
-  assert.ok(html.includes('data-open-ext-url="https://museswitcher.org/a**b**c"'));
+  assert.ok(html.includes('data-open-ext-url="https://wahyusetiaone.github.io/eTeam/a**b**c"'));
   assert.ok(html.includes("<strong>加粗</strong>"));
   assert.ok(html.includes("gm-mermaid-card"));
   assert.ok(!html.includes("<script>boom()"));

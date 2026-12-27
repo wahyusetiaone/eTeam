@@ -477,7 +477,7 @@ fun SettingsScreen(
             // 5. About & In-App Update Card
             SettingsSectionCard(
                 icon = Icons.Default.Info,
-                title = "Muse Switcher Android",
+                title = "eTeam Android",
                 subtitle = AppLang.tr(
                     locale,
                     "当前版本 v${BuildConfig.VERSION_NAME} · MIT 免费开源",
@@ -496,7 +496,7 @@ fun SettingsScreen(
                         modifier = Modifier.weight(1f),
                     ) { Text(AppLang.tr(locale, "检查更新", "Check Updates", "업데이트 확인")) }
                     OutlinedButton(
-                        onClick = { onOpenUrl("https://github.com/lucaisgrowing/muse-switcher") },
+                        onClick = { onOpenUrl("https://github.com/wahyusetiaone/eTeam") },
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.weight(1f),
                     ) { Text("GitHub") }

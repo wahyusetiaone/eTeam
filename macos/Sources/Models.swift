@@ -518,7 +518,7 @@ struct RelayConfig: Codable, Equatable {
     relayUrl: String = "",
     roomId: String = generateRandomHex(12),
     e2eeKey: String = generateRelayE2EEKey(),
-    mobileBaseUrl: String = "https://museswitcher.org/mobile/"
+    mobileBaseUrl: String = "https://wahyusetiaone.github.io/eTeam/mobile/"
   ) {
     self.enabled = enabled
     self.port = port
@@ -542,7 +542,7 @@ struct RelayConfig: Codable, Equatable {
     let key = (try c.decodeIfPresent(String.self, forKey: .e2eeKey) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     e2eeKey = key.count >= 32 ? key : generateRelayE2EEKey()
     let base = (try c.decodeIfPresent(String.self, forKey: .mobileBaseUrl) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-    mobileBaseUrl = base.isEmpty ? "https://museswitcher.org/mobile/" : base
+    mobileBaseUrl = base.isEmpty ? "https://wahyusetiaone.github.io/eTeam/mobile/" : base
   }
 }
 
@@ -1292,7 +1292,7 @@ func defaultBuiltinPlugins(_ ts: Int64 = nowMs()) -> [PluginRecord] {
       name: "工具权限自动审批",
       version: "1.0.0",
       description: "自动识别 Muse 页面中的工具/命令单次授权弹窗并点击「允许」，严格拦截删除、退出登录、支付、改密等高危操作。",
-      author: "Muse Switcher",
+      author: "eTeam",
       builtin: true,
       enabled: false,
       category: "automation",
@@ -1312,7 +1312,7 @@ func defaultBuiltinPlugins(_ ts: Int64 = nowMs()) -> [PluginRecord] {
       name: "页内 Skill 快捷指令 (/slash)",
       version: "1.0.0",
       description: "在 Muse 对话框中输入 / 触发全局 Skill 与插件快捷指令补全，一键展开技能模板，并支持顶栏快捷注入。",
-      author: "Muse Switcher",
+      author: "eTeam",
       builtin: true,
       enabled: true,
       category: "prompt",
@@ -1341,7 +1341,7 @@ func defaultBuiltinPlugins(_ ts: Int64 = nowMs()) -> [PluginRecord] {
       name: "Muse 对话导出 Markdown",
       version: "1.0.0",
       description: "一键提取当前 Muse 会话的完整消息记录，导出为结构化 Markdown 文件。",
-      author: "Muse Switcher",
+      author: "eTeam",
       builtin: true,
       enabled: true,
       category: "automation",
@@ -1357,7 +1357,7 @@ func defaultBuiltinPlugins(_ ts: Int64 = nowMs()) -> [PluginRecord] {
       name: "Muse 页面布局与样式增强",
       version: "1.0.0",
       description: "向 Muse 页面安全注入自定义 CSS（如宽屏对话、紧凑排版、隐藏冗余横幅等）。",
-      author: "Muse Switcher",
+      author: "eTeam",
       builtin: true,
       enabled: false,
       category: "ui",
@@ -1373,7 +1373,7 @@ func defaultBuiltinPlugins(_ ts: Int64 = nowMs()) -> [PluginRecord] {
       name: "后台保活与额度自动巡检",
       version: "1.0.0",
       description: "定时检测已登录 Muse 账号的会话有效性与订阅/额外额度，支持后台预热秒切与可选同代理隔离。",
-      author: "Muse Switcher",
+      author: "eTeam",
       builtin: true,
       enabled: true,
       category: "automation",

@@ -1,8 +1,8 @@
 [package]
 name = "muse-switcher"
-version = "1.9.9"
-description = "Muse Switcher — Windows 原生轻量客户端：Meta Muse (muse.ai) 多账号隔离切换、多账号群聊协作与插件/Skill 管理"
-authors = ["lucaisgrowing"]
+version = "0.1.0"
+description = "eTeam — Windows 原生轻量客户端：Meta Muse (muse.ai) 多账号隔离切换、多账号群聊协作与插件/Skill 管理"
+authors = ["wahyusetiaone"]
 edition = "2021"
 rust-version = "1.82"
 

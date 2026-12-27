@@ -1,5 +1,5 @@
 /**
- * Muse Switcher E2EE WebSocket Relay (Cloudflare Worker + Durable Objects)
+ * eTeam E2EE WebSocket Relay (Cloudflare Worker + Durable Objects)
  *
  * Security model:
  * - Zero plaintext visibility: desktop host and mobile clients encrypt all RPC payloads
@@ -22,7 +22,7 @@ export default {
     }
     if (url.pathname === "/health" || url.pathname === "/") {
       return new Response(
-        JSON.stringify({ ok: true, service: "muse-switcher-relay", version: 2, authHeader: true }),
+        JSON.stringify({ ok: true, service: "eteam-relay", version: 2, authHeader: true }),
         { status: 200, headers: { "Content-Type": "application/json", ...CORS_HEADERS } }
       );
     }

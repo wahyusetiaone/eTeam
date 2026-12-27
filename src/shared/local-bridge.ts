@@ -46,7 +46,7 @@ export function buildLocalBridgeSystemPrompt(cfg: LocalBridgeConfig, isEn: boole
 
   if (isEn) {
     return [
-      "[Muse Switcher Local Computer Bridge Enabled]",
+      "[eTeam Local Computer Bridge Enabled]",
       "You can request local computer actions strictly inside the whitelisted directories below by outputting a single block in this exact format:",
       '<<<MUSE_LOCAL_TOOL {"tool":"fs_list_dir","args":{"path":"<dir>"}} >>>',
       "",
@@ -65,7 +65,7 @@ export function buildLocalBridgeSystemPrompt(cfg: LocalBridgeConfig, isEn: boole
   }
 
   return [
-    "【已挂载 Muse Switcher 本机电脑桥接】",
+    "【已挂载 eTeam 本机电脑桥接】",
     "你现在可以在下方白名单目录范围内请求操作我的本机电脑。需要调用时，请在回复末尾输出如下精确格式的单条指令块：",
     '<<<MUSE_LOCAL_TOOL {"tool":"fs_list_dir","args":{"path":"目录路径"}} >>>',
     "",

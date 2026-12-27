@@ -12,7 +12,7 @@ test("translateZhToEn translates core Settings, Sidebar, and dynamic quota strin
   assert.equal(translateZhToEn("3 账号 · 2 已预热"), "3 accounts · 2 warm");
   assert.equal(translateZhToEn("已释放 2 个后台容器内存"), "Freed 2 background WebView(s)");
   assert.equal(translateZhToEn("Jenny"), "Jenny");
-  assert.equal(translateZhToEn("Muse Switcher"), "Muse Switcher");
+  assert.equal(translateZhToEn("eTeam"), "eTeam");
 });
 
 test("translateZhToKo translates core Settings, Sidebar, and dynamic quota strings", () => {

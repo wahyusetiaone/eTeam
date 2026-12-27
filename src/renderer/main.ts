@@ -2423,7 +2423,7 @@ function renderTopBar(): string {
         }
         <div class="brand-pill">
           <div class="brand-mark">${BRAND_LOGO_SVG}</div>
-          <span class="brand-name">Muse Switcher</span>
+          <span class="brand-name">eTeam</span>
         </div>
         ${updateBtnHtml}
       </div>
@@ -2838,19 +2838,19 @@ function renderAccountCard(
   `;
 }
 
-const GITHUB_REPO_URL = "https://github.com/lucaisgrowing/muse-switcher";
-const GITHUB_ISSUE_URL = "https://github.com/lucaisgrowing/muse-switcher/issues/new";
-const WEBSITE_URL_ZH = "https://museswitcher.org/zh.html";
-const WEBSITE_URL_EN = "https://museswitcher.org/";
-const COMMUNITY_URL_ZH = "https://museswitcher.org/zh.html#community";
-const COMMUNITY_URL_EN = "https://museswitcher.org/#community";
+const GITHUB_REPO_URL = "https://github.com/wahyusetiaone/eTeam";
+const GITHUB_ISSUE_URL = "https://github.com/wahyusetiaone/eTeam/issues/new";
+const WEBSITE_URL_ZH = "https://wahyusetiaone.github.io/eTeam/zh.html";
+const WEBSITE_URL_EN = "https://wahyusetiaone.github.io/eTeam/";
+const COMMUNITY_URL_ZH = "https://github.com/wahyusetiaone/eTeam/issues";
+const COMMUNITY_URL_EN = "https://github.com/wahyusetiaone/eTeam/issues";
 
 function renderSidebarCommunityBanner(): string {
   const siteUrl = resolvedUiLang() === "zh-CN" ? WEBSITE_URL_ZH : WEBSITE_URL_EN;
   const communityUrl = resolvedUiLang() === "zh-CN" ? COMMUNITY_URL_ZH : COMMUNITY_URL_EN;
   return `
     <div class="gh-dock">
-      <button class="gh-dock-btn issue" data-open-url="${siteUrl}" title="${bi("访问 Muse Switcher 官网与生态推荐", "Visit Official Website")}">
+      <button class="gh-dock-btn issue" data-open-url="${siteUrl}" title="${bi("访问 eTeam 官网与生态推荐", "Visit Official Website")}">
         <span class="gh-dock-ico">${ICO.globe}</span>
         <span>${bi("官网", "Site")}</span>
       </button>
@@ -4529,8 +4529,8 @@ function renderMuseCodeStage(): string {
               <div class="ui-acc-body"><div class="ui-acc-inner">
               <div class="hint-text" style="font-size:12px;line-height:1.55">
                 ${bi(
-                  "Muse Switcher 负责多号容器隔离、自动预热与本地 MCP 网关；搭配开源项目 Aenvo/MuseLink（官方自定义连接器 + 沙箱命令），可实现「多号常驻预热 + 双向文件收发」。开启上方「启动时自动预热」可彻底消除脚本/连接器首次调用冷启动超时。",
-                  "Muse Switcher handles isolated multi-account containers, pre-warming, and local MCP; pair with Aenvo/MuseLink for official custom connector file/sandbox access without cold-start delays."
+                  "eTeam 负责多号容器隔离、自动预热与本地 MCP 网关；搭配开源项目 Aenvo/MuseLink（官方自定义连接器 + 沙箱命令），可实现「多号常驻预热 + 双向文件收发」。开启上方「启动时自动预热」可彻底消除脚本/连接器首次调用冷启动超时。",
+                  "eTeam handles isolated multi-account containers, pre-warming, and local MCP; pair with Aenvo/MuseLink for official custom connector file/sandbox access without cold-start delays."
                 )}
                 ${boundCount > 0 ? ` · ${bi(`已登记 ${boundCount} 个账号的连接器备忘`, `${boundCount} account connector memo(s)`)}` : ""}
               </div>
@@ -5760,7 +5760,7 @@ function renderSettingsStage(): string {
           <div class="canvas-header">
             <div>
               <h1>${t("settingsTitle", languagePref)}</h1>
-              <p>Muse Switcher v${esc(snapshot.appVersion)} · ${isWinPlatform() ? "Native Windows Tauri + WebView2" : "Native macOS AppKit + WKWebView"}</p>
+              <p>eTeam v${esc(snapshot.appVersion)} · ${isWinPlatform() ? "Native Windows Tauri + WebView2" : "Native macOS AppKit + WKWebView"}</p>
             </div>
             <div class="field-row">
               <button class="btn sm ${upd?.hasUpdate || isUpdating ? "primary" : ""}" id="btn-open-update-modal-settings">
@@ -6073,7 +6073,7 @@ function renderModal(): string {
       relayUrl: "",
       roomId: "",
       e2eeKey: "",
-      mobileBaseUrl: "https://museswitcher.org/mobile/",
+      mobileBaseUrl: "https://wahyusetiaone.github.io/eTeam/mobile/",
     };
     const st = snapshot.relayState;
     const lanUrls = st?.lanUrls || [];
@@ -6171,7 +6171,7 @@ function renderModal(): string {
                 </div>
                 <div class="hint-text">
                   免费自建（每天 10 万次免费请求，支持直接粘贴 https:// 或 wss://）：
-                  <a href="#" data-open-url="https://github.com/lucaisgrowing/muse-switcher/tree/main/relay-worker">查看 1 分钟部署说明</a>
+                  <a href="#" data-open-url="https://github.com/wahyusetiaone/eTeam/tree/main/relay-worker">查看 1 分钟部署说明</a>
                 </div>
               </div>
 
@@ -6345,7 +6345,7 @@ function renderModal(): string {
       <div class="${modalBackdropCls}" id="modal-backdrop">
         <div class="${modalBoxCls}">
           <div class="modal-head">
-            <span>${bi("版本与更新中心 · Muse Switcher", "Updates · Muse Switcher")}</span>
+            <span>${bi("版本与更新中心 · eTeam", "Updates · eTeam")}</span>
             <button class="icon-op" id="btn-close-modal">${ICO.close}</button>
           </div>
           <div class="modal-body">
@@ -6392,8 +6392,8 @@ function renderModal(): string {
             </div>
             <div class="update-star-card">
               <div class="update-star-copy">
-                <strong>${ICO.github} ${bi("Muse Switcher 完全免费开源", "Muse Switcher is Free & Open Source")}</strong>
-                <span>${bi("如果多号切换、群聊协作或自动审批帮到了你，欢迎顺手去 GitHub 点个 Star，这是我们持续迭代的最大动力。", "If Muse Switcher saves you time, a GitHub Star helps more people discover it and keeps updates coming.")}</span>
+                <strong>${ICO.github} ${bi("eTeam 完全免费开源", "eTeam is Free & Open Source")}</strong>
+                <span>${bi("如果多号切换、群聊协作或自动审批帮到了你，欢迎顺手去 GitHub 点个 Star，这是我们持续迭代的最大动力。", "If eTeam saves you time, a GitHub Star helps more people discover it and keeps updates coming.")}</span>
               </div>
               <div class="update-star-actions">
                 <button class="btn sm update-star-btn" data-open-url="${GITHUB_REPO_URL}">★ ${bi("去 GitHub 点个 Star", "Star on GitHub")}</button>

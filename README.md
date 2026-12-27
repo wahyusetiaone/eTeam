@@ -1,33 +1,30 @@
 <div align="center">
 
-# Muse Switcher
+# eTeam
 
 **Ultra-Light Native macOS & Windows Workstation for Meta Muse ([muse.ai](https://muse.ai)) & Muse Code**
 
 macOS 14+ Native (~4 MB · Swift 6 + WebKit) · Windows 10/11 Native (~4.5 MB · Rust + Tauri v2) · Android Native (~5 MB · Kotlin + Compose) · Zero Electron
 
 <p>
-  <a href="https://github.com/lucaisgrowing/muse-switcher/releases/latest"><img src="https://img.shields.io/github/v/release/lucaisgrowing/muse-switcher?style=flat-square&color=0058d6&label=Release" alt="Latest Release" /></a>
-  <a href="https://github.com/lucaisgrowing/muse-switcher/stargazers"><img src="https://img.shields.io/github/stars/lucaisgrowing/muse-switcher?style=flat-square&color=f59e0b" alt="GitHub Stars" /></a>
-  <a href="https://github.com/lucaisgrowing/muse-switcher/releases"><img src="https://img.shields.io/github/downloads/lucaisgrowing/muse-switcher/total?style=flat-square&color=10b981&label=Downloads" alt="Downloads" /></a>
+  <a href="https://github.com/wahyusetiaone/eTeam/releases/latest"><img src="https://img.shields.io/github/v/release/wahyusetiaone/eTeam?style=flat-square&color=0058d6&label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/wahyusetiaone/eTeam/stargazers"><img src="https://img.shields.io/github/stars/wahyusetiaone/eTeam?style=flat-square&color=f59e0b" alt="GitHub Stars" /></a>
+  <a href="https://github.com/wahyusetiaone/eTeam/releases"><img src="https://img.shields.io/github/downloads/wahyusetiaone/eTeam/total?style=flat-square&color=10b981&label=Downloads" alt="Downloads" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" alt="MIT License" /></a>
-  <a href="https://x.com/0xm0reyu"><img src="https://img.shields.io/badge/X-@0xm0reyu-111827?style=flat-square&logo=x&logoColor=white" alt="Follow @0xm0reyu on X" /></a>
 </p>
 
 <p>
   <strong>English</strong> ·
   <a href="./README.zh-CN.md">简体中文</a> ·
-  <a href="https://museswitcher.org/">Website</a> ·
-  <a href="https://museswitcher.org/guide.html">Docs</a> ·
-  <a href="https://github.com/lucaisgrowing/muse-switcher/releases/latest">Download</a> ·
-  <a href="https://x.com/0xm0reyu">X (@0xm0reyu)</a> ·
-  <a href="https://museswitcher.org/sponsor.html">Sponsor &amp; Media Kit</a>
+  <a href="https://wahyusetiaone.github.io/eTeam/">Website</a> ·
+  <a href="https://wahyusetiaone.github.io/eTeam/guide.html">Docs</a> ·
+  <a href="https://github.com/wahyusetiaone/eTeam/releases/latest">Download</a> ·
 </p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/showcase-en-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="./docs/assets/showcase-en.png" />
-  <img src="./docs/assets/showcase-en.png" alt="Muse Switcher — macOS & Windows multi-account desktop client paired with iPhone Muse Relay" width="100%" />
+  <img src="./docs/assets/showcase-en.png" alt="eTeam — macOS & Windows multi-account desktop client paired with iPhone Muse Relay" width="100%" />
 </picture>
 
 </div>
@@ -87,13 +84,13 @@ Pair your iPhone or Android in 3 seconds via offline QR code and add it to your 
 
 ## Download & Build
 
-Download installers from **[GitHub Releases](https://github.com/lucaisgrowing/muse-switcher/releases/latest)**:
+Download installers from **[GitHub Releases](https://github.com/wahyusetiaone/eTeam/releases/latest)**:
 
-- **macOS 14+ (Apple Silicon)**: `Muse-Switcher-*-macOS-arm64.dmg`
-  > If macOS Gatekeeper flags the unsigned open-source app on first launch, run `xattr -cr "/Applications/Muse Switcher.app"` in Terminal.
-- **Windows 10 / 11 (x64)**: `Muse-Switcher-*-Windows-x64-setup.exe`
+- **macOS 14+ (Apple Silicon)**: `eTeam-*-macOS-arm64.dmg`
+  > If macOS Gatekeeper flags the unsigned open-source app on first launch, run `xattr -cr "/Applications/eTeam.app"` in Terminal.
+- **Windows 10 / 11 (x64)**: `eTeam-*-Windows-x64-setup.exe`
   > If Windows SmartScreen appears on first run, click **"More info" → "Run anyway"**.
-- **Android 8.0+ (APK)**: `Muse-Switcher-*-Android.apk`
+- **Android 8.0+ (APK)**: `eTeam-*-Android.apk`
   > Native multi-account client using Android WebView Multi-Profile isolation (Chromium 119+ recommended) with `.musebackup` & WebDAV sync.
 
 <details>
@@ -102,7 +99,7 @@ Download installers from **[GitHub Releases](https://github.com/lucaisgrowing/mu
 ```bash
 # macOS (macOS 14+, Swift 6, Node.js 20+)
 npm install
-npm run build:app   # Outputs dist/Muse Switcher.app
+npm run build:app   # Outputs dist/eTeam.app
 npm start           # Build and launch
 
 # Windows (Rust stable, Node.js 20+)
@@ -118,24 +115,16 @@ npm test
 
 ---
 
-## Community & Sponsorship
+## Community
 
-- **Documentation**: [museswitcher.org/guide.html](https://museswitcher.org/guide.html)
-- **Telegram Group**: [Join Muse Switcher Official Group](https://t.me/museswitcherorg) (`@MuseSwitcherBot` release alerts)
-- **X (Twitter) Updates &amp; Demos**: [@0xm0reyu](https://x.com/0xm0reyu)
-- **Sponsor, Ecosystem & Media Kit**: [Live Metrics & Partnership Options](https://museswitcher.org/sponsor.html)
-- **Issues & Feature Requests**: [GitHub Issues](https://github.com/lucaisgrowing/muse-switcher/issues)
+- **Documentation**: [wahyusetiaone.github.io/guide.html](https://wahyusetiaone.github.io/eTeam/guide.html)
+- **Issues & Feature Requests**: [GitHub Issues](https://github.com/wahyusetiaone/eTeam/issues)
 
 ---
 
-## License & Star History
+## License
 
 MIT License.
 
-<a href="https://star-history.com/#lucaisgrowing/muse-switcher&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=lucaisgrowing/muse-switcher&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=lucaisgrowing/muse-switcher&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=lucaisgrowing/muse-switcher&type=Date" />
- </picture>
-</a>
+Based on the MIT-licensed muse-switcher project; original copyright
+notice retained in [LICENSE](./LICENSE). Not an official Meta application.

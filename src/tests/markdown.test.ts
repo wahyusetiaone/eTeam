@@ -7,7 +7,7 @@ test("renderReleaseNotesMarkdown formats headings, bullets, bold, inline code, a
     "## 中文更新说明",
     "",
     "### 核心新功能",
-    "- **顶栏更新中心**：支持 `v1.9.8` 升级，详见 [Release](https://github.com/lucaisgrowing/muse-switcher/releases)",
+    "- **顶栏更新中心**：支持 `v1.9.8` 升级，详见 [Release](https://github.com/wahyusetiaone/eTeam/releases)",
     "  - 子条目 *斜体*",
     "",
     "> 提示：支持双端",
@@ -18,7 +18,7 @@ test("renderReleaseNotesMarkdown formats headings, bullets, bold, inline code, a
   assert.match(html, /<h4 class="rn-h3">核心新功能<\/h4>/);
   assert.match(html, /<strong>顶栏更新中心<\/strong>/);
   assert.match(html, /<code class="rn-code">v1\.9\.8<\/code>/);
-  assert.match(html, /<a class="rn-link" href="#" data-open-url="https:\/\/github\.com\/lucaisgrowing\/muse-switcher\/releases"/);
+  assert.match(html, /<a class="rn-link" href="#" data-open-url="https:\/\/github\.com\/wahyusetiaone\/muse-switcher\/releases"/);
   assert.match(html, /<li class="rn-sub-item">子条目 <em>斜体<\/em><\/li>/);
   assert.match(html, /<blockquote class="rn-quote">提示：支持双端<\/blockquote>/);
 });

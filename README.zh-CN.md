@@ -1,33 +1,30 @@
 <div align="center">
 
-# Muse Switcher
+# eTeam
 
 **专为 Meta Muse（[muse.ai](https://muse.ai)）与 Muse Code 打造的超轻量原生桌面工作台**
 
 macOS 14+ 原生（~4 MB · Swift 6 + WebKit） · Windows 10/11 原生（~4.5 MB · Rust + Tauri v2） · Android 原生（~5 MB · Kotlin + Compose） · 零 Electron
 
 <p>
-  <a href="https://github.com/lucaisgrowing/muse-switcher/releases/latest"><img src="https://img.shields.io/github/v/release/lucaisgrowing/muse-switcher?style=flat-square&color=0058d6&label=Release" alt="Latest Release" /></a>
-  <a href="https://github.com/lucaisgrowing/muse-switcher/stargazers"><img src="https://img.shields.io/github/stars/lucaisgrowing/muse-switcher?style=flat-square&color=f59e0b" alt="GitHub Stars" /></a>
-  <a href="https://github.com/lucaisgrowing/muse-switcher/releases"><img src="https://img.shields.io/github/downloads/lucaisgrowing/muse-switcher/total?style=flat-square&color=10b981&label=Downloads" alt="Downloads" /></a>
+  <a href="https://github.com/wahyusetiaone/eTeam/releases/latest"><img src="https://img.shields.io/github/v/release/wahyusetiaone/eTeam?style=flat-square&color=0058d6&label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/wahyusetiaone/eTeam/stargazers"><img src="https://img.shields.io/github/stars/wahyusetiaone/eTeam?style=flat-square&color=f59e0b" alt="GitHub Stars" /></a>
+  <a href="https://github.com/wahyusetiaone/eTeam/releases"><img src="https://img.shields.io/github/downloads/wahyusetiaone/eTeam/total?style=flat-square&color=10b981&label=Downloads" alt="Downloads" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-64748b?style=flat-square" alt="MIT License" /></a>
-  <a href="https://x.com/0xm0reyu"><img src="https://img.shields.io/badge/X-@0xm0reyu-111827?style=flat-square&logo=x&logoColor=white" alt="Follow @0xm0reyu on X" /></a>
 </p>
 
 <p>
   <a href="./README.md">English</a> ·
   <strong>简体中文</strong> ·
-  <a href="https://museswitcher.org/zh.html">项目官网</a> ·
-  <a href="https://museswitcher.org/guide-zh.html">使用文档</a> ·
-  <a href="https://github.com/lucaisgrowing/muse-switcher/releases/latest">下载最新版</a> ·
-  <a href="https://x.com/0xm0reyu">X (@0xm0reyu)</a> ·
-  <a href="https://museswitcher.org/sponsor-zh.html">赞助与合作</a>
+  <a href="https://wahyusetiaone.github.io/eTeam/zh.html">项目官网</a> ·
+  <a href="https://wahyusetiaone.github.io/eTeam/guide-zh.html">使用文档</a> ·
+  <a href="https://github.com/wahyusetiaone/eTeam/releases/latest">下载最新版</a> ·
 </p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/showcase-zh-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="./docs/assets/showcase-zh.png" />
-  <img src="./docs/assets/showcase-zh.png" alt="Muse Switcher — macOS / Windows 多账号工作台与 iPhone 手机端 Muse Relay 同步预览" width="100%" />
+  <img src="./docs/assets/showcase-zh.png" alt="eTeam — macOS / Windows 多账号工作台与 iPhone 手机端 Muse Relay 同步预览" width="100%" />
 </picture>
 
 </div>
@@ -87,13 +84,13 @@ macOS 14+ 原生（~4 MB · Swift 6 + WebKit） · Windows 10/11 原生（~4.5 M
 
 ## 下载安装与源码构建
 
-前往 **[GitHub Releases](https://github.com/lucaisgrowing/muse-switcher/releases/latest)** 下载最新版（国内下载慢也可前往 [中文官网](https://museswitcher.org/zh.html) 使用网盘镜像）：
+前往 **[GitHub Releases](https://github.com/wahyusetiaone/eTeam/releases/latest)** 下载最新版（国内下载慢也可前往 [中文官网](https://wahyusetiaone.github.io/eTeam/zh.html) 使用网盘镜像）：
 
-- **macOS 14+（Apple Silicon）**：`Muse-Switcher-*-macOS-arm64.dmg`
-  > 首次打开如提示「已损坏」，在终端执行 `xattr -cr "/Applications/Muse Switcher.app"` 即可。
-- **Windows 10 / 11（x64）**：`Muse-Switcher-*-Windows-x64-setup.exe`
+- **macOS 14+（Apple Silicon）**：`eTeam-*-macOS-arm64.dmg`
+  > 首次打开如提示「已损坏」，在终端执行 `xattr -cr "/Applications/eTeam.app"` 即可。
+- **Windows 10 / 11（x64）**：`eTeam-*-Windows-x64-setup.exe`
   > 首次运行如弹出 SmartScreen 提示，点击 **「更多信息 → 仍要运行」** 即可安装。
-- **Android 8.0+（APK）**：`Muse-Switcher-*-Android.apk`
+- **Android 8.0+（APK）**：`eTeam-*-Android.apk`
   > 基于 Android WebView 原生多 Profile 隔离（建议 Android System WebView 119+），支持与 Mac / Windows 通过 `.musebackup` 或 WebDAV 互通账号。
 
 <details>
@@ -102,7 +99,7 @@ macOS 14+ 原生（~4 MB · Swift 6 + WebKit） · Windows 10/11 原生（~4.5 M
 ```bash
 # macOS (macOS 14+, Swift 6, Node.js 20+)
 npm install
-npm run build:app   # 生成 dist/Muse Switcher.app
+npm run build:app   # 生成 dist/eTeam.app
 npm start           # 构建并启动
 
 # Windows (Rust stable, Node.js 20+)
@@ -121,11 +118,8 @@ npm test
 <a id="community"></a>
 ## 官方交流群与生态合作
 
-- **使用文档与排障手册**：[museswitcher.org/guide-zh.html](https://museswitcher.org/guide-zh.html)
-- **Telegram 官方群（永久入口）**：[点击加入交流群](https://t.me/museswitcherorg)（`@MuseSwitcherBot` 自动播报新版本）
-- **X (Twitter) 开发者动态**：[@0xm0reyu](https://x.com/0xm0reyu)（版本更新、AI 工作流与生态联合内容）
-- **赞助、推荐生态与商务合作**：[查看实时 Media Kit 与合作方案](https://museswitcher.org/sponsor-zh.html)
-- **问题反馈与功能建议**：[GitHub Issues](https://github.com/lucaisgrowing/muse-switcher/issues)
+- **使用文档与排障手册**：[wahyusetiaone.github.io/guide-zh.html](https://wahyusetiaone.github.io/eTeam/guide-zh.html)
+- **问题反馈与功能建议**：[GitHub Issues](https://github.com/wahyusetiaone/eTeam/issues)
 
 <p align="left">
   <img src="./docs/assets/wechat-group-qr.png" alt="MuseSwitcher 微信交流群二维码" width="196" />
@@ -139,10 +133,5 @@ npm test
 
 本项目基于 **MIT** 协议开源。
 
-<a href="https://star-history.com/#lucaisgrowing/muse-switcher&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=lucaisgrowing/muse-switcher&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=lucaisgrowing/muse-switcher&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=lucaisgrowing/muse-switcher&type=Date" />
- </picture>
-</a>
+Based on the MIT-licensed muse-switcher project; original copyright
+notice retained in [LICENSE](./LICENSE). Not an official Meta application.

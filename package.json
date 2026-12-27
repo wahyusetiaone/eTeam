@@ -1,7 +1,7 @@
 {
-  "name": "muse-switcher",
-  "version": "1.9.9",
-  "description": "Muse Switcher — macOS & Windows 轻量原生客户端：Meta Muse (muse.ai) 多账号隔离切换、多账号群聊协作与插件/Skill 管理",
+  "name": "eteam",
+  "version": "0.1.0",
+  "description": "eTeam — macOS & Windows 轻量原生客户端：Meta Muse (muse.ai) 多账号隔离切换、多账号群聊协作与插件/Skill 管理",
   "scripts": {
     "dev:ui": "vite",
     "build:ui": "vite build",
@@ -11,7 +11,7 @@
     "build:app": "bash scripts/build-app.sh",
     "build:dmg": "bash scripts/build-dmg.sh",
     "build:win": "npm run audit:gate && npm run build:ui && npm run build:mobile && cd windows && npx --yes @tauri-apps/cli@2 build --bundles nsis",
-    "start": "npm run build:app && open \"dist/Muse Switcher.app\"",
+    "start": "npm run build:app && open \"dist/eTeam.app\"",
     "test": "tsc -p tsconfig.tests.json && node -e \"const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');const dir=path.join('dist-tests','tests');const files=fs.readdirSync(dir).filter(f=>f.endsWith('.test.js')).sort().map(f=>path.join(dir,f));const r=cp.spawnSync(process.execPath,['--test',...files],{stdio:'inherit'});process.exit(r.status??1);\""
   },
   "keywords": [

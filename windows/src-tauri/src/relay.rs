@@ -58,7 +58,7 @@ fn build_remote_pair_url(cfg: &RelayConfig) -> Option<String> {
     return None;
   }
   let base = if cfg.mobile_base_url.trim().is_empty() {
-    "https://museswitcher.org/mobile/"
+    "https://wahyusetiaone.github.io/eTeam/mobile/"
   } else {
     cfg.mobile_base_url.trim()
   };
@@ -216,7 +216,7 @@ pub async fn test_relay_endpoint(raw_url: &str) -> Value {
           "ok": true,
           "ms": ms,
           "detail": if supports_header_auth {
-            format!("已检测到 Muse Switcher 中继服务 v{worker_ver}（{ms}ms，支持 Header 鉴权）")
+            format!("已检测到 eTeam 中继服务 v{worker_ver}（{ms}ms，支持 Header 鉴权）")
           } else {
             format!("已检测到旧版 v1 中继 Worker（{ms}ms，建议执行 npx wrangler deploy 升级至 v2）")
           }
@@ -477,9 +477,7 @@ fn allowed_cors_origin(origin: &str) -> Option<String> {
     Some(p) => format!("{scheme}://{host}:{p}"),
     None => format!("{scheme}://{host}"),
   };
-  if host == "museswitcher.org"
-    || host == "www.museswitcher.org"
-    || host == "lucaisgrowing.github.io"
+  if host == "wahyusetiaone.github.io"
     || host == "localhost"
     || host == "127.0.0.1"
   {
@@ -941,7 +939,7 @@ async fn run_remote_ws_loop(mgr: Arc<AppManager>, app: AppHandle, cfg: RelayConf
               &tx,
               &req_id,
               &cfg.room_id,
-              "手机端页面版本过旧（缺少安全时间戳），请下拉刷新或重新打开 museswitcher.org/mobile/ 升级后再试",
+              "手机端页面版本过旧（缺少安全时间戳），请下拉刷新或重新打开 wahyusetiaone.github.io/eTeam/mobile/ 升级后再试",
             );
             continue;
           };

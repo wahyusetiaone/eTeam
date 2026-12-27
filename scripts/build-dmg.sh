@@ -7,13 +7,13 @@ if [ "${1:-}" = "--no-rebuild" ]; then
   NO_REBUILD=1
   shift
 fi
-APP_PATH="${1:-$ROOT_DIR/dist/Muse Switcher.app}"
+APP_PATH="${1:-$ROOT_DIR/dist/eTeam.app}"
 VER="${2:-$(node -p "require('$ROOT_DIR/package.json').version")}"
 ARCH="$(uname -m)"
-OUT_DMG="${3:-$ROOT_DIR/dist/release-${VER}/Muse-Switcher-${VER}-macOS-${ARCH}.dmg}"
-VOL_NAME="Muse Switcher"
+OUT_DMG="${3:-$ROOT_DIR/dist/release-${VER}/eTeam-${VER}-macOS-${ARCH}.dmg}"
+VOL_NAME="eTeam"
 
-if [ "$NO_REBUILD" -eq 0 ] && [ "$APP_PATH" = "$ROOT_DIR/dist/Muse Switcher.app" ]; then
+if [ "$NO_REBUILD" -eq 0 ] && [ "$APP_PATH" = "$ROOT_DIR/dist/eTeam.app" ]; then
   echo "[build:dmg] Rebuilding fresh macOS app bundle first (pass --no-rebuild to skip)..."
   bash "$ROOT_DIR/scripts/build-app.sh"
 fi
@@ -48,7 +48,7 @@ cleanup() {
 trap cleanup EXIT
 
 mkdir -p "$STAGE_DIR/.background"
-cp -R "$APP_PATH" "$STAGE_DIR/Muse Switcher.app"
+cp -R "$APP_PATH" "$STAGE_DIR/eTeam.app"
 ln -s /Applications "$STAGE_DIR/Applications"
 cp "$BG_PNG" "$STAGE_DIR/.background/bg.png"
 if [ -f "$ROOT_DIR/icons/AppIcon.icns" ]; then
@@ -85,7 +85,7 @@ tell application "Finder"
     set icon size of viewOptions to 104
     set text size of viewOptions to 13
     set background picture of viewOptions to file ".background:bg.png"
-    set position of item "Muse Switcher.app" of container window to {180, 198}
+    set position of item "eTeam.app" of container window to {180, 198}
     set position of item "Applications" of container window to {480, 198}
     close
     open
@@ -105,7 +105,7 @@ hdiutil convert "$RW_DMG" -format UDZO -imagekey zlib-level=9 -o "$OUT_DMG" >/de
 echo "Built branded DMG: $OUT_DMG ($(du -sh "$OUT_DMG" | awk '{print $1}'))"
 
 # Also build macOS .zip bundle required by in-app auto-updater
-OUT_ZIP="$(dirname "$OUT_DMG")/Muse-Switcher-${VER}-macOS-${ARCH}.zip"
+OUT_ZIP="$(dirname "$OUT_DMG")/eTeam-${VER}-macOS-${ARCH}.zip"
 rm -f "$OUT_ZIP"
 ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "$OUT_ZIP"
 echo "Built updater ZIP: $OUT_ZIP ($(du -sh "$OUT_ZIP" | awk '{print $1}'))"

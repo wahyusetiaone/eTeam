@@ -356,7 +356,7 @@ final class MuseCodeProxyServer: @unchecked Sendable {
     let provider = lock.withLock { activeProvider }
 
     guard let provider else {
-      await sendJsonError(conn, status: 503, message: "Muse Switcher 本地代理未选定激活的第三方供应商，请先在 Muse Code 标签页启用一个供应商。")
+      await sendJsonError(conn, status: 503, message: "eTeam 本地代理未选定激活的第三方供应商，请先在 Muse Code 标签页启用一个供应商。")
       return
     }
 

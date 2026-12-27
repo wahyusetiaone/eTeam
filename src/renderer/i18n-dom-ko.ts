@@ -1,5 +1,5 @@
 /**
- * Korean UI localization for Muse Switcher desktop shell (DOM pass).
+ * Korean UI localization for eTeam desktop shell (DOM pass).
  * Keys are Chinese source strings; values are Korean UI text.
  */
 
@@ -271,7 +271,7 @@ export const EXACT_PHRASES_KO: Record<string, string> = {
   "下载管理 · 保存至「下载」文件夹": "다운로드 관리 · 다운로드 폴더에 저장",
   "清空已完成": "완료 항목 비우기",
   "打开下载文件夹": "다운로드 폴더 열기",
-  "软件更新 · Muse Switcher": "소프트웨어 업데이트 · Muse Switcher",
+  "软件更新 · eTeam": "소프트웨어 업데이트 · eTeam",
   "⚠️ 自动更新失败（未重启）": "⚠️ 자동 업데이트 실패 (재시작 안 됨)",
   "点击下方「重试自动更新」将自动启用兼容通道重试；若网络仍受限，可点「前往 GitHub」手动下载安装包覆盖安装。": "‘자동 업데이트 재시도’를 누르면 호환 경로로 재시도합니다. 여전히 연결되지 않으면 ‘GitHub 열기’를 눌러 설치 파일을 직접 다운로드하고 설치하세요.",
   "前往 GitHub": "GitHub 열기",
@@ -479,7 +479,7 @@ export const EXACT_PHRASES_KO: Record<string, string> = {
   "视频额度 7 天冷却中，生产线会自动跳过该号": "영상 생성 한도로 7일간 대기 중입니다. 일괄 작업에서 이 계정을 자동으로 건너뜁니다.",
   "取消视频额度 7 天冷却标记": "영상 생성 한도의 7일 대기 표시 해제",
   "标记视频额度已满（7 天冷却，生产线自动跳过）": "영상 생성 한도 소진 표시 (7일간 대기, 일괄 작업에서 제외)",
-  "访问 Muse Switcher 官网与生态推荐": "공식 웹사이트",
+  "访问 eTeam 官网与生态推荐": "공식 웹사이트",
   "官网": "공식 사이트",
   "加入官方交流群（微信 / Telegram）": "공식 커뮤니티 참여 (WeChat / Telegram)",
   "交流群": "커뮤니티",
@@ -1009,7 +1009,7 @@ export const EXACT_PHRASES_KO: Record<string, string> = {
   "<strong>让你的 Muse 接入任何第三方模型。</strong>Muse Code 默认只走 Meta 官方模型；在这里一键接入你自己的 <strong>Gemini / Claude / GPT / DeepSeek / OpenRouter 或本地网关</strong>，点击即热切生效（Key 不落盘、免重启终端），还能一键同步到「群聊室」协作。": "<strong>Muse를 다양한 외부 모델에 연결하세요.</strong> 기본적으로 Muse Code는 Meta 공식 모델만 사용합니다. 여기에서 <strong>Gemini / Claude / GPT / DeepSeek / OpenRouter 또는 로컬 게이트웨이</strong>를 연결하고 즉시 전환할 수 있습니다. 키는 디스크에 저장되지 않으며 터미널을 재시작할 필요가 없습니다. 그룹 채팅에도 동기화해 협업할 수 있습니다.",
   "推荐开启：明文 API Key 不落盘、切模型免重启终端，并自动统计精确 Token。": "활성화를 권장합니다. 평문 API 키가 디스크에 저장되지 않고 터미널을 재시작하지 않아도 모델을 전환할 수 있으며 정확한 토큰 사용량을 자동으로 집계합니다.",
   "仅监听本机回环 127.0.0.1 并强制 Bearer Token 鉴权；对外暴露 7 个标准 MCP 工具（muse_list_accounts / muse_send_prompt / muse_read_latest_output / muse_switch_account / muse_upload_file / muse_download_media / muse_warmup_account）。其中 muse_upload_file 仅允许读取下方「本机电脑桥接」白名单目录内 ≤ 20 MB 文件。": "로컬 루프백 127.0.0.1에서만 수신하며 Bearer 토큰 인증이 필수입니다. 표준 MCP 도구 7개(muse_list_accounts / muse_send_prompt / muse_read_latest_output / muse_switch_account / muse_upload_file / muse_download_media / muse_warmup_account)를 제공합니다. muse_upload_file은 아래 ‘로컬 컴퓨터 브리지’에서 허용한 폴더의 20MB 이하 파일만 읽을 수 있습니다.",
-  "Muse Switcher 负责多号容器隔离、自动预热与本地 MCP 网关；搭配开源项目 Aenvo/MuseLink（官方自定义连接器 + 沙箱命令），可实现「多号常驻预热 + 双向文件收发」。开启上方「启动时自动预热」可彻底消除脚本/连接器首次调用冷启动超时。": "Muse Switcher는 여러 계정의 컨테이너 격리, 자동 준비 및 로컬 MCP 게이트웨이를 담당합니다. 오픈 소스 Aenvo/MuseLink(공식 사용자 지정 커넥터와 샌드박스 명령)를 함께 사용하면 여러 계정을 준비 상태로 유지하면서 파일을 양방향으로 전송할 수 있습니다. 위의 ‘시작 시 자동 준비’를 켜면 스크립트나 커넥터의 첫 호출 시 초기 실행 지연을 방지할 수 있습니다.",
+  "eTeam 负责多号容器隔离、自动预热与本地 MCP 网关；搭配开源项目 Aenvo/MuseLink（官方自定义连接器 + 沙箱命令），可实现「多号常驻预热 + 双向文件收发」。开启上方「启动时自动预热」可彻底消除脚本/连接器首次调用冷启动超时。": "eTeam는 여러 계정의 컨테이너 격리, 자동 준비 및 로컬 MCP 게이트웨이를 담당합니다. 오픈 소스 Aenvo/MuseLink(공식 사용자 지정 커넥터와 샌드박스 명령)를 함께 사용하면 여러 계정을 준비 상태로 유지하면서 파일을 양방향으로 전송할 수 있습니다. 위의 ‘시작 시 자동 준비’를 켜면 스크립트나 커넥터의 첫 호출 시 초기 실행 지연을 방지할 수 있습니다.",
   "仅允许在下方白名单目录内执行（符号链接防逃逸校验）；写入文件与终端命令默认每次弹窗人工审批，执行结果自动回传给 Muse 对话。": "아래 허용 폴더에서만 실행할 수 있으며 심볼릭 링크를 통한 경로 이탈을 검사합니다. 파일 쓰기와 터미널 명령은 기본적으로 매번 수동 승인 팝업을 표시하며 실행 결과는 Muse 대화로 자동 전송됩니다.",
   "代码评审团": "코드 리뷰 팀",
   "指挥官派活": "작업 분배",
